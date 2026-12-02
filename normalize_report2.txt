@@ -1,0 +1,102 @@
+상품: 24,278 → interim/items_normalized.jsonl
+
+[표준화 후 채움 비율]
+  style_std        9,024  (37.2%)
+  material_std    16,493  (67.9%)
+  color_base      17,980  (74.1%)
+
+[대응 안 된 style 값 상위 30개]  (서로 다른 값 2,536개)
+     438  Tableware
+     181  Elegant
+     117  Fine
+      66  Set of 4
+      47  Simple
+      32  Tumbler
+      29  Set of 6
+      28  Adjustable
+      27  Durable
+      23  Unique
+      23  Classy
+      22  Compact
+      21  Dining Chair
+      19  16oz
+      19  Mug
+      19  Portable
+      17  Standard Packaging
+      17  Dinner Plates
+      17  Garden
+      16  Chic
+      16  Cup
+      16  Formal
+      16  Clear
+      15  Heavy Duty
+      15  Single
+      14  20-Piece Flatware Set
+      14  Cooking
+      14  Leather
+      13  Can
+      13  24oz
+
+[대응 안 된 material 값 상위 30개]  (서로 다른 값 238개)
+      17  Other
+       7  Horn
+       7  Rubber
+       7  Chrome
+       6  Chiffon
+       6  fur
+       6  Enamel
+       5  Natural Fibers
+       5  Organza
+       5  Chambray
+       5  Birch
+       5  Burlap
+       5  No
+       5  玻璃
+       5  Blend
+       4  Silk
+       4  不锈钢
+       4  Felt
+       4  Foam
+       4  Polystyrene
+       4  Synthetic
+       4  Faux Fur
+       4  Dolomite
+       4  manmade
+       3  Blended
+       3  Beaded
+       3  Suede
+       3  Gold
+       3  Taffeta
+       3  Recycled Material
+
+[대응 안 된 color 값 상위 30개]  (서로 다른 값 2,120개)
+      53  Metallic
+      25  Classic
+      10  Set of 4
+      10  Floral
+      10  As Shown
+       9  Marseille
+       8  B
+       8  Mahogany
+       8  Poppy
+       8  Translucent
+       7  A
+       7  Caribbean
+       7  Olive
+       7  Stone
+       7  Sunflower
+       6  Plum
+       6  Flower
+       6  Ecru
+       6  Tangerine
+       6  Lapis
+       6  Autumn Leaves
+       6  Lemon
+       6  Ruby
+       6  Rust
+       6  Smoke
+       6  Vintage
+       6  Vibrant Colors
+       5  Graphite
+       5  Eggplant
+       5  Polished

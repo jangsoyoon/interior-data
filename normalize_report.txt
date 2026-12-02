@@ -1,0 +1,102 @@
+상품: 24,278 → interim/items_normalized.jsonl
+
+[표준화 후 채움 비율]
+  style_std        8,914  (36.7%)
+  material_std    15,519  (63.9%)
+  color_base      17,531  (72.2%)
+
+[대응 안 된 style 값 상위 30개]  (서로 다른 값 2,538개)
+     438  Tableware
+     181  Elegant
+     117  Fine
+     102  Transitional
+      66  Set of 4
+      47  Simple
+      32  Tumbler
+      29  Set of 6
+      28  Adjustable
+      27  Durable
+      23  Unique
+      23  Classy
+      22  Compact
+      21  Dining Chair
+      19  16oz
+      19  Mug
+      19  Portable
+      17  Standard Packaging
+      17  Dinner Plates
+      17  Garden
+      16  Chic
+      16  Cup
+      16  Formal
+      16  Clear
+      15  Heavy Duty
+      15  Single
+      14  20-Piece Flatware Set
+      14  Cooking
+      14  Leather
+      14  Chinese
+
+[대응 안 된 material 값 상위 30개]  (서로 다른 값 380개)
+     176  Fabric
+      74  Paper
+      65  Textile
+      59  Straw
+      48  Faux Leather
+      32  Satin
+      31  Jute
+      31  Cork
+      30  Leather
+      27  Rattan
+      21  Velvet
+      21  Clay
+      20  Cardboard
+      18  Polyurethane
+      18  Marble
+      17  Other
+      17  Nylon
+      16  Spandex
+      14  Sequin
+      14  Water Hyacinth
+      12  Resin
+      11  Lace
+      10  Acrylonitrile Butadiene Styrene
+       9  Titanium
+       8  Stone
+       8  Silver
+       7  Polyethylene
+       7  Horn
+       7  Slate
+       7  Beech
+
+[대응 안 된 color 값 상위 30개]  (서로 다른 값 2,198개)
+      53  Metallic
+      40  Bamboo
+      35  Aqua
+      30  Coffee
+      28  Amber
+      25  Champagne
+      25  Classic
+      20  Iridescent
+      18  Cobalt
+      17  Crystal
+      16  Unfinished
+      15  Rose
+      15  Linen
+      15  Sliver
+      15  Chocolate
+      15  Acacia
+      12  Terracotta
+      12  Marble
+      12  Coral
+      11  Steel
+      11  Cappuccino
+      10  Set of 4
+      10  Floral
+      10  As Shown
+       9  Lilac
+       9  Marseille
+       9  Peacock
+       8  Fuchsia
+       8  Lemongrass
+       8  B

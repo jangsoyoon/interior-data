@@ -1,0 +1,16 @@
+.env
+
+# 큰 데이터·결과물 (다시 만들 수 있으므로 저장소에 올리지 않는다)
+raw/
+interim/
+images/
+out/
+room-photos/
+logs/
+*.zip
+
+# 파이썬 환경·캐시
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

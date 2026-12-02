@@ -1,0 +1,182 @@
+상품: 24,278
+
+[범위별 채움 비율]
+  table_linens       style  27.2%  material  88.2%  color  91.6%  brand  99.9%
+  tableware          style  58.5%  material  71.3%  color  83.6%  brand  99.8%
+  dining_furniture   style  67.4%  material  36.3%  color  92.3%  brand  99.8%
+
+==== style ====
+  서로 다른 값: 2,622  /  상품 하나에만 쓰인 값: 2,129 (81.2%)
+  [상위 40개]
+     5,751  Modern
+     1,098  Classic
+       497  Contemporary
+       436  Tableware
+       300  Casual
+       145  Traditional
+       132  Rustic
+       116  Fine
+       111  Mid-Century Modern
+       101  Elegant
+       101  Transitional
+        81  Retro
+        81  Farmhouse
+        71  Antique
+        69  Japanese
+        52  Vintage
+        43  Art Deco
+        34  Country Rustic
+        30  Industrial
+        28  经典的
+        26  Classic, Country, Modern, Farmhouse, contemporary, Retro
+        25  Cottage
+        24  Adjustable
+        24  Asian
+        23  Bohemian
+        22  Compact
+        22  Simple
+        22  Country
+        21  Dining Chair
+        20  Durable
+        18  Minimalist
+        17  16oz
+        17  Standard Packaging
+        17  Garden
+        16  现代
+        15  French Country
+        15  Mug
+        15  Single
+        15  Clear
+        14  休闲
+
+==== material ====
+  서로 다른 값: 1,494  /  상품 하나에만 쓰인 값: 1,051 (70.3%)
+  [상위 40개]
+     2,337  Stainless Steel
+     2,078  Glass
+     1,221  Plastic
+     1,219  Ceramic
+     1,194  Porcelain
+       665  Polyester
+       602  Cotton
+       583  Wood
+       460  Stoneware
+       271  Bamboo
+       261  Crystal
+       239  Melamine
+       222  Acrylic
+       195  Vinyl
+       176  Fabric
+       175  Borosilicate Glass
+       173  Polyester, Polyester Blend
+       167  Metal
+       134  Silicone
+       119  Bone China
+        96  Linen
+        91  Copper
+        81  Polypropylene
+        79  Acacia Wood
+        77  Steel
+        74  Paper
+        65  Iron
+        65  Textile
+        60  Porcelain, Ceramic
+        59  Earthenware
+        59  Straw
+        59  Aluminum
+        55  Tritan
+        48  Faux Leather
+        40  Cast Iron
+        40  Polyester, Cotton
+        33  Glass, Crystal
+        32  Satin
+        32  Engineered Wood
+        31  Polyester, Plastic
+
+==== color ====
+  서로 다른 값: 5,858  /  상품 하나에만 쓰인 값: 4,902 (83.7%)
+  [상위 40개]
+     2,304  Clear
+     1,936  White
+     1,256  Black
+       927  Silver
+       653  Multicolor
+       592  Brown
+       559  Blue
+       418  Red
+       291  Stainless Steel
+       287  Green
+       283  Gold
+       246  Beige
+       194  Grey
+       178  Pink
+       166  Natural
+       165  Transparent
+       163  Gray
+       123  Ivory
+       109  Yellow
+       101  Purple
+        95  Copper
+        86  Turquoise
+        83  Orange
+        73  Assorted
+        67  Navy
+        61  Glass
+        58  Walnut
+        56  Navy Blue
+        56  Rose Gold
+        55  Matte Black
+        55  Wood
+        53  Metallic
+        51  Cream
+        50  Espresso
+        47  Multi Color
+        43  Colorful
+        40  Bamboo
+        39  Cherry
+        36  Mint
+        36  Assorted Colors
+
+==== brand ====
+  서로 다른 값: 8,170  /  상품 하나에만 쓰인 값: 5,117 (62.6%)
+  [상위 40개]
+       315  Lenox
+       285  DII
+       249  Corelle
+       212  Libbey
+       187  Sweese
+       181  Godinger
+       155  Mikasa
+       136  DOWAN
+       130  Bormioli Rocco
+       128  Coaster Home Furnishings
+       127  Pfaltzgraff
+        98  Signature Design by Ashley
+        97  Tervis
+        97  East West Furniture
+        93  Certified International
+        90  Oneida
+        82  Flash Furniture
+        76  Modway
+        73  American Atelier
+        68  Benson Mills
+        68  Kate Spade New York
+        68  Royal Albert
+        68  Christopher Knight Home
+        66  Winco
+        66  Circleware
+        65  Portmeirion
+        64  Rivet
+        63  Luigi Bormioli
+        62  Homer Laughlin
+        62  Anchor Hocking
+        60  Spode
+        59  HIWARE
+        58  Happy Sales
+        57  Deitybless
+        54  LTC LINENS
+        54  JoyJolt
+        53  KooK
+        53  Le Creuset
+        53  Rachael Ray
+        53  US Acrylic

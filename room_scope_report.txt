@@ -1,0 +1,61 @@
+
+[items] 원본 3,735,584개 중 방 꾸미기 품목
+  품목                         전체     리뷰≥20      후보
+  Beds                   25,695     9,753   6,000
+  Nightstands             5,222     1,708   1,708
+  Dressers                5,639     2,032   2,032
+  Vanities                3,708     1,459   1,459
+  Desks                  16,244     8,393   6,000
+  Desk Chairs            10,371     4,578   4,578
+  Bookcases               8,456     3,552   3,552
+  Comforter Sets         18,888     7,364   6,000
+  Duvet Cover Sets       20,164     8,607   6,000
+  Quilt Sets             10,231     4,706   4,706
+  Throw Pillow Covers    71,562    33,439   6,000
+  Throws                 41,650    18,001   6,000
+  Wall Art              161,999    38,261   3,000
+  Area Rugs              46,882    13,730   3,000
+  Curtains               52,886    22,840   3,000
+  Picture Frames         34,694    14,248   3,000
+  Vases                  15,267     5,341   3,000
+  Candleholders          20,960     7,537   3,000
+  Wall Mirrors           11,709     4,315   3,000
+  Floating Shelves       10,422     5,905   3,000
+  Artificial Plants      10,152     5,714   3,000
+  Wall Clocks            25,011     7,639   3,000
+  Desk Clocks            10,240     5,062   3,000
+  String Lights           5,354     2,096   2,096
+  Bookends                2,720     1,078   1,078
+  후보 합계 90,209개 → interim/room/items_scope.jsonl
+
+[reviews] 전체 67,409,944 / 남김 3,407,478 (본문 없음 12,784, 중복 39,966) → interim/room/reviews_scope.jsonl
+
+[final] 리뷰 쌍 3,407,478
+  사용자 7,526 / 상품 10,523 / 상호작용 56,345
+  품목                   묶음                      상품      상호작용
+  Beds                 bedroom_furniture    1,271     4,268
+  Nightstands          bedroom_furniture      489     1,695
+  Dressers             bedroom_furniture      602     2,092
+  Vanities             bedroom_furniture      261       577
+  Desks                office_furniture     1,180     3,825
+  Desk Chairs          office_furniture     1,264     5,291
+  Bookcases            office_furniture       969     3,282
+  Comforter Sets       bedding                451     3,626
+  Duvet Cover Sets     bedding                364     3,088
+  Quilt Sets           bedding                367     2,662
+  Throw Pillow Covers  bedding                207     1,599
+  Throws               bedding                343     3,226
+  Wall Art             decor                   54       373
+  Area Rugs            decor                  233     2,005
+  Curtains             decor                  208     1,622
+  Picture Frames       decor                  162     1,223
+  Vases                decor                  335     2,634
+  Candleholders        decor                  232     1,785
+  Wall Mirrors         decor                  320     2,610
+  Floating Shelves     decor                  308     2,504
+  Artificial Plants    decor                  355     2,713
+  Wall Clocks          decor                  131       831
+  Desk Clocks          decor                  249     1,695
+  String Lights        lighting                99       665
+  Bookends             decor                   69       454
+→ interim/room/items_final.jsonl, interim/room/interactions_final.jsonl

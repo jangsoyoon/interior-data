@@ -1,0 +1,32 @@
+
+[final] 리뷰 쌍 3,407,478
+  카탈로그 상품 51,277 (k-core 통과 10,523 + 무작위 채움 40,754)
+  SPiKE용 k-core: 사용자 7,526 / 상품 10,523 / 상호작용 56,345
+  카탈로그 상품의 전체 리뷰: 2,734,362
+  품목                   묶음                     카탈로그  k-core      상호작용
+  Beds                 bedroom_furniture     3,000   1,271     4,268
+  Nightstands          bedroom_furniture     1,708     489     1,695
+  Dressers             bedroom_furniture     2,032     602     2,092
+  Vanities             bedroom_furniture     1,459     261       577
+  Desks                office_furniture      3,000   1,180     3,825
+  Desk Chairs          office_furniture      3,000   1,264     5,291
+  Bookcases            office_furniture      3,000     969     3,282
+  Comforter Sets       bedding               3,000     451     3,626
+  Duvet Cover Sets     bedding               3,000     364     3,088
+  Quilt Sets           bedding               3,000     367     2,662
+  Throw Pillow Covers  bedding               3,000     207     1,599
+  Throws               bedding               3,000     343     3,226
+  Wall Art             decor                 1,500      54       373
+  Area Rugs            decor                 1,500     233     2,005
+  Curtains             decor                 1,500     208     1,622
+  Picture Frames       decor                 1,500     162     1,223
+  Vases                decor                 1,500     335     2,634
+  Candleholders        decor                 1,500     232     1,785
+  Wall Mirrors         decor                 1,500     320     2,610
+  Floating Shelves     decor                 1,500     308     2,504
+  Artificial Plants    decor                 1,500     355     2,713
+  Wall Clocks          decor                 1,500     131       831
+  Desk Clocks          decor                 1,500     249     1,695
+  String Lights        lighting              1,500      99       665
+  Bookends             decor                 1,078      69       454
+→ interim/room/items_final.jsonl, interim/room/interactions_final.jsonl, interim/room/interactions_all.jsonl

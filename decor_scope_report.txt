@@ -1,0 +1,564 @@
+... 500,000개 읽음
+... 1,000,000개 읽음
+... 1,500,000개 읽음
+... 2,000,000개 읽음
+... 2,500,000개 읽음
+... 3,000,000개 읽음
+... 3,500,000개 읽음
+
+전체 상품 3,735,584개
+
+[대분류 (categories[1]) 상위 30]
+  1,172,434  Kitchen & Dining
+    798,773  Home Décor Products  ←
+    341,277  Bedding  ←
+    270,345  Furniture  ←
+    170,763  Wall Art  ←
+    159,199  Bath
+    117,282  Storage & Organization
+    114,137  Event & Party Supplies
+     76,162  Seasonal Décor  ←
+     58,695  Heating, Cooling & Air Quality
+     43,778  Vacuums & Floor Care
+      4,947  Irons & Steamers
+      4,094  Small Appliance Parts & Accessories
+      1,600  Kids' Home Store
+      1,596  New Arrivals for Your Home
+      1,140  Pillows, Throws & Poufs  ←
+      1,128  Dinnerware & Serveware
+        594  Frustration-Free Packaging: Kitchen & Dining Features - US
+        496  Home Outlet
+        370  Pinzon by Amazon
+        314  Graduation
+        310  Baby Shower
+        292  Birthday Party
+        237  Christmas Store
+        235  Dining & Entertaining
+        219  Dorm Room HQ
+        185  Home Furnishing
+        174  Sheets & Pillowcases  ←
+        172  Candles  ←
+        132  October Scrapbooking Month
+
+==== Home Décor Products: 798,773개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+     81,025     4,772,834  Home Décor Accents > Decorative Accessories
+     78,011     4,166,876  Home Décor Accents > Hanging Ornaments
+     55,265     2,497,245  Home Décor Accents > Collectible Figurines
+     52,886     8,706,506  Window Treatments > Curtains & Drapes
+     46,882     4,571,861  Rugs, Pads & Protectors > Area Rugs
+     39,950     4,027,666  Candles & Holders > Candles
+     34,696     4,492,418  Photo Albums, Frames & Accessories > Picture Frames
+     32,038     1,569,107  Home Décor Accents > Sculptures
+     29,524     3,911,808  Artificial Plants & Flowers > Artificial Flowers
+     25,011     1,697,344  Clocks > Wall Clocks
+     22,057     2,440,116  Tapestries
+     20,963     1,368,627  Candles & Holders > Candleholders
+     15,270       743,617  Vases
+     13,764     2,423,956  Home Fragrance > Incense & Incense Holders
+     12,607       912,106  Home Décor Accents > Wall Pediments
+     11,709       867,799  Mirrors > Wall-Mounted Mirrors
+     10,428     2,007,936  Home Décor Accents > Floating Shelves
+     10,240     1,945,104  Clocks > Alarm Clocks
+     10,152     1,798,100  Artificial Plants & Flowers > Artificial Plants & Greenery
+      9,899     1,578,816  Window Treatments > Window Stickers & Films
+      9,538     3,110,618  Slipcovers > Sofa Slipcovers
+      8,294     2,093,121  Slipcovers > Dining Chair Slipcovers
+      8,247       367,872  Home Décor Accents
+      7,962       844,492  Window Treatments > Blinds & Shades
+      7,902       431,571  (없음)
+      6,987       756,801  Home Décor Accents > Display Stands
+      6,124       391,942  Indoor Fountains & Accessories > Indoor Fountain Accessories
+      5,825       579,081  Home Décor Accents > Wreaths
+      5,494     1,458,067  Window Treatment Hardware > Window Rods
+      5,263       805,833  Home Fragrance > Home Fragrance Accessories
+      5,156       799,847  Photo Albums, Frames & Accessories > Photo Albums
+      4,995     1,260,501  Rugs, Pads & Protectors > Runners
+      4,294       675,784  Window Treatment Hardware > Holdbacks
+      4,196       454,474  Artificial Plants & Flowers > Artificial Trees
+      4,153       137,533  Home Décor Accents > Collectible Buildings & Accessories
+      4,009       347,032  Home Décor Accents > Musical Boxes & Figurines
+      3,011       434,606  Kids' Room Décor > Backpacks & Lunch Boxes
+      2,813       534,929  Home Décor Accents > Magazine Holders
+      2,674       415,683  Home Décor Accents > Dream Catchers
+      2,572       147,772  Home Décor Accents > Collectible Dolls
+
+==== Bedding: 341,277개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+     71,562    10,961,985  Decorative Pillows, Inserts & Covers > Throw Pillow Covers
+     41,650     5,317,379  Blankets & Throws > Throws
+     31,697     9,506,815  Sheets & Pillowcases > Sheet & Pillowcase Sets
+     20,164     2,959,003  Duvet Covers & Sets > Duvet Cover Sets
+     18,888     2,448,371  Comforters & Sets > Comforter Sets
+     14,707       562,291  Decorative Pillows, Inserts & Covers > Throw Pillows
+     10,515     1,584,796  Blankets & Throws > Bed Blankets
+     10,491     1,505,131  Kids' Bedding > Blankets & Throws
+     10,231     1,355,100  Quilts & Sets > Quilt Sets
+      8,406     3,525,694  Sheets & Pillowcases > Pillowcases
+      8,131     2,533,234  Bed Pillows & Positioners > Bed Pillows
+      6,575       582,078  Kids' Bedding > Duvet Covers & Sets
+      5,044       697,581  Kids' Bedding > Comforters & Sets
+      4,613       533,171  Kids' Bedding > Sheets & Pillowcases
+      4,232       728,777  Bed Pillows & Positioners > Neck & Cervical Pillows
+      3,953     1,538,887  Mattress Pads & Toppers > Mattress Pads
+      3,804     1,378,462  Mattress Pads & Toppers > Mattress Toppers
+      3,684       321,927  Sheets & Pillowcases
+      3,498       356,976  Sheets & Pillowcases > Pillow Shams
+      3,486     1,194,445  Duvets & Down Comforters
+      3,167       767,866  Bed Skirts
+      3,156       458,348  Comforters & Sets > Comforters
+      3,146       143,734  Quilts & Sets > Quilts
+      3,022       505,279  Bed Pillows & Positioners > Travel Pillows
+      2,910     1,048,097  Blankets & Throws > Weighted Blankets
+      2,792     1,675,476  Mattress Protectors & Encasements > Mattress Protectors
+      2,608     1,060,500  Sheets & Pillowcases > Fitted Sheets
+      2,240       585,049  Blankets & Throws > Wearable Blankets
+      2,079       314,299  Bedspreads, Coverlets & Sets > Bedspread & Coverlet Sets
+      1,988       381,228  Duvet Covers & Sets > Duvet Covers
+      1,981       111,199  Bedspreads, Coverlets & Sets > Bedspreads & Coverlets
+      1,972       503,393  Blankets & Throws > Electric Blankets
+      1,805     1,164,182  Decorative Pillows, Inserts & Covers > Pillow Inserts
+      1,681       298,307  (없음)
+      1,426       159,527  Kids' Bedding > Decorative Pillows & Covers
+      1,323       937,135  Air Mattresses & Accessories > Air Mattresses
+      1,254       234,050  Bed Pillows & Positioners > Reading & Bed Rest Pillows
+      1,229       112,582  Kids' Bedding > Quilts & Sets
+      1,131       147,743  Decorative Pillows, Inserts & Covers > Floor Pillows & Cushions
+      1,070       277,937  Bed Pillows & Positioners > Lumbar Pillows
+
+==== Furniture: 270,345개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+     30,763     2,542,393  Living Room Furniture > Tables
+     25,695     3,374,747  Bedroom Furniture > Beds, Frames & Bases
+     16,244     3,007,891  Home Office Furniture > Home Office Desks
+     15,888       840,564  Living Room Furniture > Chairs
+     15,487     1,026,866  Game & Recreation Room Furniture > Home Bar Furniture
+     13,616     1,621,474  Living Room Furniture > TV & Media Furniture
+     10,689       378,342  Living Room Furniture > Sofas & Couches
+     10,371     1,438,892  Home Office Furniture > Home Office Chairs
+      9,696       429,552  Dining Room Furniture > Chairs
+      8,456     1,015,351  Home Office Furniture > Bookcases
+      8,337       851,848  Living Room Furniture > Ottomans
+      7,628     2,600,891  Bedroom Furniture > Mattresses & Box Springs
+      6,624       310,643  (없음)
+      6,425     1,574,622  Game & Recreation Room Furniture > Gaming Chairs
+      5,967       327,508  Dining Room Furniture > Table & Chair Sets
+      5,639       673,939  Bedroom Furniture > Dressers
+      5,222       423,030  Bedroom Furniture > Nightstands
+      5,125       498,988  Accent Furniture > Storage Cabinets
+      4,452       163,886  Dining Room Furniture > Tables
+      3,708       350,304  Bedroom Furniture > Vanities & Vanity Benches
+      3,412       433,815  Kids' Furniture > Chairs & Seats
+      3,198       288,399  Entryway Furniture > Storage Benches
+      3,187        79,153  Living Room Furniture > Living Room Sets
+      2,709       445,545  Game & Recreation Room Furniture > Folding Tables & Chairs
+      2,691       501,310  Kitchen Furniture > Storage Islands & Carts
+      2,600       217,694  Bedroom Furniture > Room Dividers
+      2,514       224,354  Living Room Furniture > Futons
+      2,319       353,833  Living Room Furniture > Bean Bags, Covers & Refills
+      2,299        93,700  Dining Room Furniture > Buffets & Sideboards
+      2,250       314,531  Entryway Furniture > Coat Racks
+      1,455       475,184  Kids' Furniture > Step Stools
+      1,430        78,438  Kids' Furniture
+      1,376       240,580  Kids' Furniture > Tables & Chairs
+      1,237        88,565  Living Room Furniture > Poufs
+      1,173       208,819  Kitchen Furniture > Baker's Racks
+      1,099       190,865  Kids' Furniture > Bookcases, Cabinets & Shelves
+      1,059        64,846  Living Room Furniture > Chaise Lounges
+      1,028        45,104  Bedroom Furniture > Storage Trunks & Chests
+        962        49,407  Dining Room Furniture > Table Benches
+        960       207,640  Bathroom Furniture > Over-the-Toilet Storage
+
+==== Wall Art: 170,763개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+    161,999     6,080,027  Posters & Prints
+      5,120       181,381  Paintings
+      2,014        14,756  Photographs
+      1,505       139,454  (없음)
+         95        10,684  Mixed Media
+         30        28,900  Drawings
+
+==== Seasonal Décor: 76,162개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+     17,950     2,650,407  Seasonal Lighting > Indoor String Lights
+     10,187     1,105,996  Trees
+      6,028       523,242  Wreaths, Garlands & Swags > Garlands
+      5,655       621,161  Tree Skirts
+      5,331       413,904  Stockings & Holders > Stockings
+      4,323       574,710  Tree Toppers
+      3,482       384,736  Advent Calendars
+      2,740       244,031  Stockings & Holders > Holders
+      2,668       137,203  (없음)
+      2,667       364,902  Seasonal Lighting > Rope Lights
+      2,588       145,220  Nutcrackers
+      1,606        57,330  Ornaments > Pendants, Drops & Finials
+      1,448        27,345  Ornaments
+      1,293       114,039  Ornaments > Ball Ornaments
+      1,068        59,328  Stockings & Holders
+      1,047        86,729  Wreaths, Garlands & Swags > Wreaths
+        836        73,660  Seasonal Lighting
+        802        61,341  Bows & Ribbons
+        738        74,679  Ornament Hooks
+        729        72,733  Ornaments > Figurine Ornaments
+        575        78,733  Tree Stands
+        522        88,821  Artificial Snow
+        379        69,279  Seasonal Lighting > Outdoor Lighting Hooks
+        283         8,086  Wreaths, Garlands & Swags > Swags
+        256        33,993  Snow Globes
+        200         2,906  Wreaths, Garlands & Swags
+        178         9,669  Collectible Figurines
+        175        20,670  Ornaments > Bells & Sleigh Bells
+        139        21,729  Tinsel
+        107         7,654  Candleholders
+         58         5,156  Nativity > Tabletop Scenes
+         53        10,433  Collectible Buildings & Accessories
+         30         2,927  Tree Care & Watering
+          8           992  Nativity > Figurines
+          7           654  Tree Trays & Mats
+          6         1,743  Nativity
+
+==== Pillows, Throws & Poufs: 1,140개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+      1,140        10,256  (없음)
+
+==== Sheets & Pillowcases: 174개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+        174         1,483  (없음)
+
+==== Candles: 172개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+        172         5,422  (없음)
+
+==== Handicrafts & Decor: 87개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+         87         3,755  (없음)
+
+==== Home and furniture Made in Italy: 37개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+         21         1,648  Home Décor Made in Italy
+          5            95  Home textiles Made in Italy
+          5           583  (없음)
+          5         1,754  Crockery and tableware Made in Italy
+          1             1  Ceramics Made in Italy
+
+==== Elegant Selection from Pulaski Furniture: 32개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+         27           327  Dining Room Furniture > Curio Cabinets
+          2             2  Accent Furniture > Cabinets
+          1             2  Accent Furniture
+          1             1  Accent Furniture > Consoles
+          1             5  Recliners & Upholstery > Loveseats
+
+==== Latest Rug Collections from Safavieh: 31개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+         31         2,105  Courtyard
+
+==== Customers' favorite decor: 26개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+         26        11,370  (없음)
+
+==== 30% off Handicrafts & Home Decor: 19개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+         19         1,507  (없음)
+
+==== LightWedge: 16개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          9           141  All Great Point Light Products
+          4            38  Great Point Light Book Lights
+          2             6  (없음)
+          1             5  LightWedge Magnifiers
+
+==== Art & Home Decor: 13개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+         13           332  (없음)
+
+==== Top Deals in Christmas Decorations: 12개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+         12            78  (없음)
+
+==== Winter Bedding: 11개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+         11           203  (없음)
+
+==== Hallmark Seasonal Décor: 11개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+         11            46  (없음)
+
+==== Dorel Furniture - All Brands/Student: 10개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          8         2,486  Desks
+          1            25  Living Room Furniture
+          1            39  Bedroom Furniture
+
+==== Top-rated pillows for sleep: 9개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          9         6,442  (없음)
+
+==== Christmas Lights: 8개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          8            51  (없음)
+
+==== Tommy Hilfiger Bedding: 8개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          8            22  (없음)
+
+==== Furniture by Design Toscano: 7개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          2           669  Shelves & Etagères
+          2            41  Gothic & Medieval-Themed
+          2             5  Pedestals & Columns
+          1            18  Egyptian-Themed
+
+==== Home Decor: 7개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          7            22  (없음)
+
+==== Mr. Light: 6개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          4            70  Funkins
+          2             8  Solar Lights
+
+==== Lighting & Ceiling Fans: 5개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          5           168  (없음)
+
+==== InterDesign Shower Curtains, Tension Rods, Rugs: 5개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          4           838  Shower Curtains > PEVA
+          1             2  Curtain Liners > Fabric
+
+==== Top-rated blackout curtains & shades: 4개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          4           849  (없음)
+
+==== Bush Entertainment Furniture: 4개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          2            62  All Products
+          2             6  Collections > Somerset
+
+==== Save over 30% on Seasonal Décor: 4개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          4           519  (없음)
+
+==== The Surya Summer Sale: 20% Off Rugs, Decor, Lighting, & More: 3개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          2             2  Pillows, Poufs, & Throws
+          1             5  Area Rugs
+
+==== Customers' Most-Loved Home Decor: 3개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          3           480  (없음)
+
+==== Furniture Favorites: 3개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          3         4,655  (없음)
+
+==== Candles in fresh scents: 3개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          3           127  (없음)
+
+==== Modern farmhouse inspired décor: 3개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          3         2,462  (없음)
+
+==== Functional Decor: 3개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          3           154  (없음)
+
+==== Tommy Hilfiger Bedding & Bath: 3개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          3             6  (없음)
+
+==== Statement décor: 2개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          2            48  (없음)
+
+==== Celestial-inspired decor: 2개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          2            73  (없음)
+
+==== Save on Select Seasonal Decor: 2개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          2             9  (없음)
+
+==== Prime Day Deals - Up to 40% off select furniture, mattresses, & area rugs: 2개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1            21  Living and dining room
+          1         4,668  Rugs
+
+==== Desert style decorative pillows: 2개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          2             9  (없음)
+
+==== Rustic Decor: 2개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          2           153  (없음)
+
+==== Seasonal Decor: 2개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1            36  Up to 45% Off Select Holiday Lights & Light Tools
+          1           199  Up to 40% Off Select Department 56 Collectibles
+
+==== Party Decorations: 2개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          2           280  (없음)
+
+==== Deals in Home, Kitchen, and Furniture: 2개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          2            56  (없음)
+
+==== Rug Markdowns: 2개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          2             7  (없음)
+
+==== Memorial Day Deals in Home & Furniture: 2개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          2             5  (없음)
+
+==== Accent furniture: 2개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          2            47  (없음)
+
+==== Throw pillows in spring hues: 2개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          2           114  (없음)
+
+==== Colorful beds & bedding: 2개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          2             9  (없음)
+
+==== Valentine's Day Decor & Gifts: 2개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          2             5  (없음)
+
+==== Lighting: 2개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          2             4  (없음)
+
+==== Premium Home, Kitchen, and Furniture: 2개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          2            18  (없음)
+
+==== Sleep Innovations Pillows: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1            10  (없음)
+
+==== Cozy holiday décor: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1            16  coffee & tea
+
+==== Outdoor lighting: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1             9  (없음)
+
+==== Furniture Deal: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1           311  (없음)
+
+==== Design 101: pairing floor & table lamps: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1        10,895  (없음)
+
+==== Kitchen furniture: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1            10  (없음)
+
+==== Classic mantle décor: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1            21  (없음)
+
+==== The right lights: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1           357  (없음)
+
+==== Tabletop decor: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1             2  (없음)
+
+==== CML Placeholder Furniture: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1            52  (없음)
+
+==== New Year's Eve Decorations & Accessories: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1            11  (없음)
+
+==== Design 101: styling throw pillows: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1           255  (없음)
+
+==== Decor: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1           101  (없음)
+
+==== Vases, Pitchers and Planters: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1             3  (없음)
+
+==== ELLE Decor picks: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1           154  (없음)
+
+==== Design 101: how to choose a lightbulb: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1            92  (없음)
+
+==== Cake Decorating Tools: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1           288  (없음)
+
+==== lighting: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1            15  (없음)
+
+==== Desert decor: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1             7  (없음)
+
+==== IG Sleep health bedding: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1            26  (없음)
+
+==== Modern farmhouse furniture: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1            57  (없음)
+
+==== Neutral bedding: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1             2  (없음)
+
+==== Candles and candle holders: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1            23  (없음)
+
+==== Plants for medium light: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1           121  (없음)
+
+==== Statement lighting: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1           177  floor Lamps
+
+==== Décor: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1            43  (없음)
+
+==== Pillows & Blankets: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1            39  (없음)
+
+==== Business Pricing: Furniture: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1             7  (없음)
+
+==== Farmhouse: Industrial Lighting: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1             5  (없음)
+
+==== Easter décor: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1             6  (없음)
+
+==== Decoration: 1개 ====
+       상품 수        리뷰 수 합  하위 카테고리
+          1             2  (없음)

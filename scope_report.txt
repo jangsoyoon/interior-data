@@ -1,0 +1,55 @@
+전체 상품: 3,735,584
+범위 상품: 499,736  → interim/items_scope.jsonl
+
+==== dining_furniture: 24,568개 (이미지 없음 0) ====
+  [속성 채움 비율]
+    Style                 57.0%
+    Material              28.4%
+    Color                 86.5%
+    Product Dimensions    87.0%
+  [하위 카테고리 상위 15개]
+       9,696  Chairs
+       5,967  Table & Chair Sets
+       4,452  Tables
+       2,299  Buffets & Sideboards
+         962  Table Benches
+         695  None
+         364  Pantries
+         133  Glass Display Cabinets
+
+==== tableware: 357,290개 (이미지 없음 5) ====
+  [속성 채움 비율]
+    Style                 50.2%
+    Material              54.6%
+    Color                 67.2%
+    Product Dimensions    57.2%
+  [하위 카테고리 상위 15개]
+     118,649  Glassware & Drinkware
+     107,964  Dinnerware & Serveware
+      62,235  Novelty
+      34,590  Bar Tools & Drinkware
+      33,203  Flatware
+         639  None
+          10  Tabletop Accessories
+
+==== table_linens: 117,878개 (이미지 없음 0) ====
+  [속성 채움 비율]
+    Style                 27.0%
+    Material              58.1%
+    Color                 61.6%
+    Product Dimensions    67.0%
+  [하위 카테고리 상위 15개]
+      26,409  Tablecloths
+      17,117  Table Runners
+      16,602  Place Mats
+      12,463  Dish Cloths & Dish Towels
+      12,305  Aprons
+       8,476  Potholders & Oven Mitts
+       6,940  Accessories
+       5,306  Kitchen Rugs
+       3,643  Cloth Napkins
+       3,577  Chair Pads
+       2,197  Disposable Table Covers
+       1,660  None
+         949  Kitchen Linen Sets
+         234  Tea Cozies

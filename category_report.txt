@@ -1,0 +1,61 @@
+
+전체 상품: 3,735,584
+카테고리 없는 상품: 390,737
+
+[카테고리 경로 상위 50개 (앞 3단계)]
+  357,290  Home & Kitchen > Kitchen & Dining > Dining & Entertaining
+  321,353  Home & Kitchen > Home Décor Products > Home Décor Accents
+  252,671  Home & Kitchen > Kitchen & Dining > Kitchen Utensils & Gadgets
+  161,999  Home & Kitchen > Wall Art > Posters & Prints
+  150,158  Home & Kitchen > Kitchen & Dining > Storage & Organization
+  117,878  Home & Kitchen > Kitchen & Dining > Kitchen & Table Linens
+  109,892  Home & Kitchen > Bath > Bathroom Accessories
+   98,566  Home & Kitchen > Kitchen & Dining > Bakeware
+   90,789  Home & Kitchen > Furniture > Living Room Furniture
+   89,439  Home & Kitchen > Bedding > Decorative Pillows, Inserts & Covers
+   73,017  Home & Kitchen > Home Décor Products > Window Treatments
+   63,263  Home & Kitchen > Home Décor Products > Candles & Holders
+   60,164  Home & Kitchen > Bedding > Blankets & Throws
+   58,553  Home & Kitchen > Kitchen & Dining > Cookware
+   57,812  Home & Kitchen > Event & Party Supplies > Decorations
+   54,833  Home & Kitchen > Home Décor Products > Rugs, Pads & Protectors
+   54,282  Home & Kitchen > Kitchen & Dining > Small Appliances
+   53,666  Home & Kitchen > Furniture > Bedroom Furniture
+   51,541  Home & Kitchen > Bedding > Sheets & Pillowcases
+   49,010  Home & Kitchen > Home Décor Products > Artificial Plants & Flowers
+   44,082  Home & Kitchen > Storage & Organization > Clothing & Closet Storage
+   41,757  Home & Kitchen > Home Décor Products > Photo Albums, Frames & Accessories
+   40,862  Home & Kitchen > Home Décor Products > Clocks
+   37,010  Home & Kitchen > Furniture > Home Office Furniture
+   31,012  Home & Kitchen > Bath > Towels
+   30,538  Home & Kitchen > Bedding > Kids' Bedding
+   29,722  Home & Kitchen > Kitchen & Dining > Coffee, Tea & Espresso
+   27,306  Home & Kitchen > Home Décor Products > Home Fragrance
+   27,135  Home & Kitchen > Furniture > Game & Recreation Room Furniture
+   26,962  Home & Kitchen > Vacuums & Floor Care > Vacuum Parts & Accessories
+   25,081  Home & Kitchen > Home Décor Products > Slipcovers
+   24,568  Home & Kitchen > Furniture > Dining Room Furniture
+   22,706  Home & Kitchen > Bedding > Duvet Covers & Sets
+   22,353  Home & Kitchen > Bedding > Comforters & Sets
+   22,057  Home & Kitchen > Home Décor Products > Tapestries
+   21,935  Home & Kitchen > Heating, Cooling & Air Quality > Parts & Accessories
+   21,832  Home & Kitchen > Seasonal Décor > Seasonal Lighting
+   21,485  Home & Kitchen > Kitchen & Dining
+   20,281  Home & Kitchen > Bedding > Bed Pillows & Positioners
+   20,261  Home & Kitchen > Storage & Organization > Home Storage Hooks
+   18,849  Home & Kitchen > Kitchen & Dining > Small Appliance Parts & Accessories
+   17,684  Home & Kitchen > Storage & Organization > Laundry Storage & Organization
+   16,071  Home & Kitchen > Bath > Bath Rugs
+   15,270  Home & Kitchen > Home Décor Products > Vases
+   14,508  Home & Kitchen > Home Décor Products > Mirrors
+   13,836  Home & Kitchen > Bedding > Quilts & Sets
+   12,906  Home & Kitchen > Home Décor Products > Window Treatment Hardware
+   12,728  Home & Kitchen > Vacuums & Floor Care > Vacuums
+   11,948  Home & Kitchen > Event & Party Supplies > Favors
+   11,939  Home & Kitchen > Storage & Organization > Baskets, Bins & Containers
+
+[대상 범위 상품: 1,447,118개 중 속성 채움 비율]
+  Style                  468,154  (32.4%)
+  Material               760,187  (52.5%)
+  Color                  924,386  (63.9%)
+  Product Dimensions     900,146  (62.2%)

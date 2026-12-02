@@ -1,0 +1,184 @@
+
+=== [22:53:38] 방 꾸미기 CLIP 임베딩 시작 (배치와 동시에, 로그: interim/room_embed.log)
+
+=== [22:53:38] 방 꾸미기 배치 제출
+주의: 이미지가 없는 상품 42개는 이번 제출에서 빠집니다 (prefetch_images.py 먼저).
+제출할 상품 51,215개 / 모델 claude-haiku-5-5 / 예상 비용 약 $5.70
+  제출: msgbatch_01XEMtXZQ2haaVfSfyKEoLjS  (3,808개, 200MB)
+  제출: msgbatch_015yZmu2WQDygpa8sDQYArCC  (3,291개, 200MB)
+  제출: msgbatch_01N7EahbNoS8H6AnS171uxfL  (3,134개, 200MB)
+  제출: msgbatch_018Wg28V36yJVtMT1uiGgHJF  (3,080개, 200MB)
+  제출: msgbatch_01SyPbfA1qd48BsQHcd3WPg1  (3,043개, 200MB)
+  제출: msgbatch_016FGcxDk3MduAr6E63c3cBb  (3,009개, 200MB)
+  제출: msgbatch_01JwLJV3A4GLFfpSLoFpGh7i  (2,819개, 200MB)
+  제출: msgbatch_01Gtrsu4G8cxu19a8PdLY5Jh  (2,880개, 200MB)
+  제출: msgbatch_01Jsd36yPZ5ZJXGNdxBpcjGv  (2,861개, 200MB)
+  제출: msgbatch_017KELM2dbMDW36VnT83tfab  (2,891개, 200MB)
+  제출: msgbatch_01Sn2RoqrMrtn2L3ztE14eiN  (2,855개, 200MB)
+  제출: msgbatch_012WKN8cad8MNmcwZuG6XJdQ  (2,808개, 200MB)
+  제출: msgbatch_01V5FoiXgNhN8gvyCQJgwVNq  (2,608개, 200MB)
+  제출: msgbatch_01QgkRTzJxnoDrTvM9mNfqXi  (2,814개, 200MB)
+  제출: msgbatch_01WC9kT2sQgctoTTErVF5xG1  (2,768개, 200MB)
+  제출: msgbatch_0191ntzSzNg9b3EnZGPi9Bcv  (2,775개, 200MB)
+  제출: msgbatch_01TFhYcB7DvJT2Cm2RWtsbi9  (2,881개, 200MB)
+  제출: msgbatch_01C1tjg5wRDkUEVmRJpHav9w  (890개, 59MB)
+
+배치 ID 는 interim/room/claude_batches.json 에 저장했습니다. 'status' 로 진행 상황을 보세요.
+
+=== [23:06:09] 배치 처리 기다리기
+[23:06] 처리 중 배치 7개
+[23:08] 처리 중 배치 4개
+[23:10] 처리 중 배치 3개
+  msgbatch_0191ntzSzNg9b3EnZGPi9Bcv  ended       처리 중 0 / 성공 2,775 / 실패 0 / 만료 0 / 취소 0
+  msgbatch_01TFhYcB7DvJT2Cm2RWtsbi9  ended       처리 중 0 / 성공 2,881 / 실패 0 / 만료 0 / 취소 0
+  msgbatch_01C1tjg5wRDkUEVmRJpHav9w  ended       처리 중 0 / 성공 890 / 실패 0 / 만료 0 / 취소 0
+
+=== [23:12:42] 결과 받기
+  msgbatch_01XEMtXZQ2haaVfSfyKEoLjS  성공 3,808 / 실패 0
+  msgbatch_015yZmu2WQDygpa8sDQYArCC  성공 3,291 / 실패 0
+  msgbatch_01N7EahbNoS8H6AnS171uxfL  성공 3,134 / 실패 0
+  msgbatch_018Wg28V36yJVtMT1uiGgHJF  성공 3,080 / 실패 0
+  msgbatch_01SyPbfA1qd48BsQHcd3WPg1  성공 3,043 / 실패 0
+  msgbatch_016FGcxDk3MduAr6E63c3cBb  성공 3,009 / 실패 0
+  msgbatch_01JwLJV3A4GLFfpSLoFpGh7i  성공 2,819 / 실패 0
+  msgbatch_01Gtrsu4G8cxu19a8PdLY5Jh  성공 2,880 / 실패 0
+  msgbatch_01Jsd36yPZ5ZJXGNdxBpcjGv  성공 2,861 / 실패 0
+  msgbatch_017KELM2dbMDW36VnT83tfab  성공 2,891 / 실패 0
+  msgbatch_01Sn2RoqrMrtn2L3ztE14eiN  성공 2,855 / 실패 0
+  msgbatch_012WKN8cad8MNmcwZuG6XJdQ  성공 2,808 / 실패 0
+  msgbatch_01V5FoiXgNhN8gvyCQJgwVNq  성공 2,608 / 실패 0
+  msgbatch_01QgkRTzJxnoDrTvM9mNfqXi  성공 2,814 / 실패 0
+  msgbatch_01WC9kT2sQgctoTTErVF5xG1  성공 2,768 / 실패 0
+  msgbatch_0191ntzSzNg9b3EnZGPi9Bcv  성공 2,775 / 실패 0
+  msgbatch_01TFhYcB7DvJT2Cm2RWtsbi9  성공 2,881 / 실패 0
+  msgbatch_01C1tjg5wRDkUEVmRJpHav9w  성공 890 / 실패 0
+
+이번에 받은 결과: 성공 51,215 / 실패 0 → interim/room/vision_tags.jsonl
+상품당 평균 토큰: 입력 1077, 출력 282 / 실제 비용 약 $6.37
+
+=== [23:13:26] 실패·만료 상품 다시 제출 (있으면 한 번)
+주의: 이미지가 없는 상품 42개는 이번 제출에서 빠집니다 (prefetch_images.py 먼저).
+제출할 상품이 없습니다.
+  msgbatch_0191ntzSzNg9b3EnZGPi9Bcv  결과 받음 (2,775개)
+  msgbatch_01TFhYcB7DvJT2Cm2RWtsbi9  결과 받음 (2,881개)
+  msgbatch_01C1tjg5wRDkUEVmRJpHav9w  결과 받음 (890개)
+
+이번에 받은 결과: 성공 0 / 실패 0 → interim/room/vision_tags.jsonl
+상품 파일: interim/room/items_normalized.jsonl
+이미 결과 있음 51,235 / 처리 중 0 / 이미지 없음(먼저 prefetch) 42
+이번에 제출할 상품: 0개
+예상 비용 (Batch 50% 할인): 약 $0.00
+
+=== [23:13:29] CLIP 임베딩 끝나기 기다리기
+기준 B08QHBS85C → 비슷한 이미지: B08G4XK9ZH(0.89), B0983BGZJD(0.89), B0983CZ68D(0.89), B09VKFPZ6B(0.88), B08F272K5Z(0.88)
+
+기준 B091T9S5W7 → 비슷한 이미지: B08JB33Z6W(0.92), B0994NRVV6(0.90), B081RKL9G5(0.90), B07HJ2ZDMP(0.89), B08BC556HJ(0.89)
+
+=== [23:13:29] v3 합본 (다이닝 + 방 꾸미기, 백엔드 카탈로그용)
+상품 75,555 (다이닝 24,278 + 방 꾸미기 51,277)
+  품목이 아니라고 본 방 꾸미기 상품 1,112개: 지식그래프에는 남기고 추천 후보에서 제외
+태깅 75,513 (다이닝 Claude 24,278 + 방 꾸미기 51,235)
+상호작용 262,585 (다이닝 206,240 + 방 꾸미기 56,345)
+상품명: 방 꾸미기 Claude 이름 51,235개 사용
+임베딩 75,513개 → interim/v3
+상품: 75,555개 (태깅된 상품 75,513개 중)
+작은 카테고리 합침: {'Sake Cups': 'Sake Sets', 'Stemmed Water Glasses': 'Goblets & Chalices', 'Kiddush Cups & Sets': 'Goblets & Chalices', 'Punch Bowls': 'Glassware & Drinkware'}
+상호작용: 262,585
+보조 노드: 5,794  /  트리플: 511,329
+브랜드: 상품 3개 이상 5,646개 (브랜드 연결 상품 72.9%)
+세부 색상 노드: ['Amber', 'Aqua', 'Champagne', 'Charcoal', 'Cherry', 'Cobalt', 'Cream', 'Espresso', 'Ivory', 'Matte Black', 'Mint', 'Natural Wood', 'Navy', 'Oak', 'Rose Gold', 'Sage', 'Teal', 'Turquoise', 'Walnut']
+관계별 트리플 수:
+  has_color        126,264
+  made_of          94,533
+  in_category      75,555
+  has_style        75,528
+  by_brand         55,043
+  has_finish       46,726
+  in_price_range   37,661
+  shade_of         19
+상품이 가장 많이 몰린 보조 노드 (카테고리 제외) 상위 10:
+  White                  19,627  (26.0%)
+  Casual                 19,458  (25.8%)
+  Black                  18,980  (25.1%)
+  Wood                   18,084  (23.9%)
+  Minimalist             15,573  (20.6%)
+  Matte                  15,244  (20.2%)
+  Metal                  13,891  (18.4%)
+  Polyester              13,432  (17.8%)
+  Brown                  13,212  (17.5%)
+  Plastic                11,124  (14.7%)
+세부 색상이 있는 상품 6,059개 중 그 세부 색상의 큰 색상에도 연결된 상품 5,915개
+
+→ out/interior_v3/raw/ 에 5개 파일 생성 완료
+
+=== [23:13:44] 백엔드 내보내기 (기존 out/backend 는 out/backend_v2_backup 으로 백업)
+{
+  "knowledgeGraph": "out/interior_v3/raw",
+  "products": 75555,
+  "recommendableProducts": 52910,
+  "categories": 67,
+  "complementRows": 586,
+  "embeddings": {
+    "count": 75513,
+    "dim": 512,
+    "dtype": "float32-le"
+  }
+}
+Tables → Table Benches, Chairs, Table & Chair Sets, Tablecloths, Table Runners, Place Mats, Cloth Napkins, Dinnerware
+Chairs → Tables, Table Benches, Buffets & Sideboards, Table & Chair Sets, Tablecloths, Table Runners, Place Mats, Cloth Napkins
+Dinnerware → Tablecloths, Table Runners, Place Mats, Cloth Napkins, Flatware Sets, Tumblers & Water Glasses, Wine & Champagne Glasses, Serveware
+Beds → Nightstands, Dressers, Comforter Sets, Area Rugs, Wall Mirrors, Floating Shelves, Duvet Cover Sets, Vanities, Vases, Curtains
+Desks → Desk Chairs, Bookcases, Floating Shelves, Vases, Wall Mirrors, Bookends, Wall Art, Artificial Plants, Area Rugs, Candleholders
+Bookcases → Bookends, Vases, Floating Shelves, Wall Mirrors, Desks, Artificial Plants, Candleholders, Wall Art, Picture Frames, Area Rugs
+품목이 아니라고 본 상품 1,112개 중 products.csv 에 있는 것 1,112개, recommendable=false 가 아닌 것 0개
+
+=== [23:13:47] 방 꾸미기 v1 SPiKE 데이터셋 (k-core 상호작용만)
+상품 51,277 (다이닝 0 + 방 꾸미기 51,277)
+  품목이 아니라고 본 방 꾸미기 상품 1,112개: 지식그래프에는 남기고 추천 후보에서 제외
+태깅 51,235 (다이닝 Claude 0 + 방 꾸미기 51,235)
+상호작용 56,345 (다이닝 0 + 방 꾸미기 56,345)
+상품명: 방 꾸미기 Claude 이름 51,235개 사용
+임베딩 51,235개 → interim/v3_room
+상품: 10,523개 (태깅된 상품 51,235개 중)
+작은 카테고리 합침: {'Sake Cups': 'Sake Sets', 'Stemmed Water Glasses': 'Goblets & Chalices', 'Kiddush Cups & Sets': 'Goblets & Chalices', 'Punch Bowls': 'Glassware & Drinkware'}
+상호작용: 56,345
+보조 노드: 868  /  트리플: 73,672
+브랜드: 상품 3개 이상 765개 (브랜드 연결 상품 61.0%)
+세부 색상 노드: ['Amber', 'Aqua', 'Charcoal', 'Cherry', 'Cream', 'Espresso', 'Ivory', 'Matte Black', 'Mint', 'Natural Wood', 'Navy', 'Oak', 'Sage', 'Teal', 'Turquoise', 'Walnut']
+관계별 트리플 수:
+  has_color        17,114
+  made_of          14,246
+  in_category      10,523
+  has_style        10,514
+  has_finish       8,017
+  in_price_range   6,827
+  by_brand         6,415
+  shade_of         16
+상품이 가장 많이 몰린 보조 노드 (카테고리 제외) 상위 10:
+  Wood                    4,160  (39.5%)
+  Black                   4,120  (39.2%)
+  Metal                   3,567  (33.9%)
+  Matte                   3,414  (32.4%)
+  Minimalist              2,605  (24.8%)
+  White                   2,577  (24.5%)
+  Brown                   2,460  (23.4%)
+  Casual                  1,752  (16.6%)
+  Budget                  1,715  (16.3%)
+  Premium                 1,709  (16.2%)
+세부 색상이 있는 상품 1,023개 중 그 세부 색상의 큰 색상에도 연결된 상품 1,008개
+
+→ out/interior_room_v1/raw/ 에 5개 파일 생성 완료
+== ERROR (0)
+
+== WARNING (1)
+[W_GIANT_AUX] kg.csv: 전체 아이템의 30% 이상과 연결된 aux입니다. 유지할지 검토하세요 (권장 5.6-7) (4건)
+    - aux_id='material:Wood': 아이템 4,160 (39.5%)
+    - aux_id='color:Black': 아이템 4,120 (39.2%)
+    - aux_id='material:Metal': 아이템 3,567 (33.9%)
+    - aux_id='finish:Matte': 아이템 3,414 (32.4%)
+
+== INFO
+[interactions.jsonl]
+    행: 56,345
+
+=== [23:13:57] 끝

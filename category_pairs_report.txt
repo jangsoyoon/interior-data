@@ -1,0 +1,111 @@
+사용자 26,111명 / 카테고리 46개 / 유효한 쌍 692개 → interim/category_pairs.csv
+
+[카테고리 목록 (구매 사용자 수)]
+   17,413  [tableware] Serveware
+   15,756  [tableware] Dinnerware
+    9,668  [tableware] Cups, Mugs, & Saucers
+    8,978  [tableware] Tumblers & Water Glasses
+    8,324  [table_linens] Tablecloths
+    6,561  [tableware] Wine & Champagne Glasses
+    5,869  [tableware] Flatware Sets
+    5,465  [tableware] Cocktail Drinkware
+    5,318  [table_linens] Place Mats
+    4,962  [table_linens] Table Runners
+    4,379  [tableware] Spoons
+    3,745  [tableware] Mixed Drinkware Sets
+    3,597  [tableware] Teapots & Coffee Servers
+    3,261  [table_linens] Cloth Napkins
+    2,905  [tableware] Chopstick & Cutlery Rests
+    2,535  [tableware] Servers
+    2,327  [dining_furniture] Chairs
+    1,935  [tableware] Serving Sets
+    1,531  [tableware] Cream & Sugar
+    1,390  [tableware] Chopsticks
+    1,313  [tableware] Liqueur & Spirits Glasses
+    1,301  [tableware] Drinking Jars
+    1,216  [tableware] Forks
+    1,031  [dining_furniture] Tables
+      924  [tableware] Condiment Squeeze Bottles
+      818  [tableware] Beer Glasses
+      812  [dining_furniture] Table & Chair Sets
+      768  [tableware] Knives
+      571  [tableware] Dinnerware & Serveware
+      511  [tableware] Goblets & Chalices
+      494  [tableware] Glassware & Drinkware
+      459  [tableware] Beer Mugs & Steins
+      446  [dining_furniture] Buffets & Sideboards
+      377  [tableware] Flatware
+      376  [tableware] Iced Tea Glasses
+      375  [tableware] Serving Utensils
+      329  [tableware] Serveware Accessories
+      328  [dining_furniture] Table Benches
+      300  [tableware] Egg Cups
+      262  [tableware] Bread & Serving Baskets
+      122  [tableware] Growlers
+      110  [tableware] Sake Sets
+       44  [tableware] Punch Bowls
+       16  [tableware] Stemmed Water Glasses
+        9  [tableware] Kiddush Cups & Sets
+        3  [tableware] Sake Cups
+
+[가구 카테고리별 함께 쓰이는 품목 상위 10개 (리프트 순)]
+
+  ■ Buffets & Sideboards
+      lift  3.60  함께 산 사용자    50  [dining_furniture] Table & Chair Sets
+      lift  2.69  함께 산 사용자   107  [dining_furniture] Chairs
+      lift  2.61  함께 산 사용자    46  [dining_furniture] Tables
+      lift  1.16  함께 산 사용자   105  [table_linens] Place Mats
+      lift  1.14  함께 산 사용자    27  [tableware] Chopsticks
+      lift  1.13  함께 산 사용자    96  [table_linens] Table Runners
+      lift  1.11  함께 산 사용자    25  [tableware] Liqueur & Spirits Glasses
+      lift  1.07  함께 산 사용자   107  [tableware] Flatware Sets
+      lift  1.04  함께 산 사용자   148  [table_linens] Tablecloths
+      lift  1.03  함께 산 사용자    23  [tableware] Drinking Jars
+
+  ■ Chairs
+      lift  4.83  함께 산 사용자   444  [dining_furniture] Tables
+      lift  4.41  함께 산 사용자   129  [dining_furniture] Table Benches
+      lift  2.69  함께 산 사용자   107  [dining_furniture] Buffets & Sideboards
+      lift  2.56  함께 산 사용자   185  [dining_furniture] Table & Chair Sets
+      lift  2.12  함께 산 사용자    23  [tableware] Growlers
+      lift  1.50  함께 산 사용자    35  [tableware] Bread & Serving Baskets
+      lift  1.27  함께 산 사용자   219  [tableware] Serving Sets
+      lift  1.27  함께 산 사용자   369  [table_linens] Cloth Napkins
+      lift  1.27  함께 산 사용자   561  [table_linens] Table Runners
+      lift  1.21  함께 산 사용자   635  [tableware] Flatware Sets
+
+  ■ Table & Chair Sets
+      lift  3.60  함께 산 사용자    50  [dining_furniture] Buffets & Sideboards
+      lift  3.27  함께 산 사용자   105  [dining_furniture] Tables
+      lift  2.94  함께 산 사용자    30  [dining_furniture] Table Benches
+      lift  2.56  함께 산 사용자   185  [dining_furniture] Chairs
+      lift  1.30  함께 산 사용자    53  [tableware] Liqueur & Spirits Glasses
+      lift  1.25  함께 산 사용자   229  [tableware] Flatware Sets
+      lift  1.13  함께 산 사용자   132  [tableware] Mixed Drinkware Sets
+      lift  1.13  함께 산 사용자    68  [tableware] Serving Sets
+      lift  1.08  함께 산 사용자   167  [table_linens] Table Runners
+      lift  1.07  함께 산 사용자   177  [table_linens] Place Mats
+
+  ■ Table Benches
+      lift  5.33  함께 산 사용자    69  [dining_furniture] Tables
+      lift  4.41  함께 산 사용자   129  [dining_furniture] Chairs
+      lift  2.94  함께 산 사용자    30  [dining_furniture] Table & Chair Sets
+      lift  1.56  함께 산 사용자    38  [tableware] Serving Sets
+      lift  1.54  함께 산 사용자    63  [table_linens] Cloth Napkins
+      lift  1.51  함께 산 사용자    94  [table_linens] Table Runners
+      lift  1.31  함께 산 사용자    20  [tableware] Forks
+      lift  1.27  함께 산 사용자    85  [table_linens] Place Mats
+      lift  1.25  함께 산 사용자    92  [tableware] Flatware Sets
+      lift  1.17  함께 산 사용자    80  [tableware] Cocktail Drinkware
+
+  ■ Tables
+      lift  5.33  함께 산 사용자    69  [dining_furniture] Table Benches
+      lift  4.83  함께 산 사용자   444  [dining_furniture] Chairs
+      lift  3.27  함께 산 사용자   105  [dining_furniture] Table & Chair Sets
+      lift  2.61  함께 산 사용자    46  [dining_furniture] Buffets & Sideboards
+      lift  1.38  함께 산 사용자    27  [tableware] Glassware & Drinkware
+      lift  1.14  함께 산 사용자    23  [tableware] Goblets & Chalices
+      lift  1.07  함께 산 사용자    82  [tableware] Serving Sets
+      lift  1.03  함께 산 사용자   239  [tableware] Flatware Sets
+      lift  1.03  함께 산 사용자   337  [table_linens] Tablecloths
+      lift  1.00  함께 산 사용자   195  [table_linens] Table Runners
