@@ -23,9 +23,13 @@
 실행 (interior-data 폴더에서):
     .venv/bin/python -u scripts/make_bedroom_eval_task.py
     python3 -m http.server 8000  →  http://localhost:8000/bedroom_label_tool.html
+책상 공간 (eval-rooms/desk/, 책상·책상 의자·책장, 파일 이름이 desk_* 로 따로 생김):
+    EVAL_SPACE=desk .venv/bin/python -u scripts/make_bedroom_eval_task.py
+    →  http://localhost:8000/desk_label_tool.html
 """
 import csv
 import json
+import os
 import random
 from pathlib import Path
 from urllib.parse import quote
@@ -34,15 +38,20 @@ import numpy as np
 
 from room_worker import MOOD_IMAGE_WEIGHT, ClaudeRoomAnalyzer, merge_profiles
 
-PHOTO_DIR = Path("eval-rooms/bedroom")
+SPACES = {  # 공간별 사진 폴더·대상 품목·화면 제목
+    "bedroom": {"targets": ["Beds", "Area Rugs", "Wall Art"], "title": "침실"},
+    "desk": {"targets": ["Desks", "Desk Chairs", "Bookcases"], "title": "책상 공간"},
+}
+SPACE = os.environ.get("EVAL_SPACE", "bedroom")
+PHOTO_DIR = Path(f"eval-rooms/{SPACE}")
 BACKEND = Path("out/backend")
-POOL_FILE = Path("interim/bedroom_eval_pool.json")
-OUT_HTML = Path("bedroom_label_tool.html")
+POOL_FILE = Path(f"interim/{SPACE}_eval_pool.json")
+OUT_HTML = Path(f"{SPACE}_label_tool.html")
 MODEL = "claude-haiku-5-5"  # 워커와 같은 분석기
-TARGETS = ["Beds", "Area Rugs", "Wall Art"]
+TARGETS = SPACES[SPACE]["targets"]
 ROOM_WEIGHTS = {"style": 3.0, "color": 3.0, "finish": 2.0, "material": 1.5}  # 백엔드 room* (배수 1 기준)
 SCALE = 2.0                                   # 지금 roomOnlyScale
-POOL_IMAGE_WEIGHTS = [0.0, 2.5, 5.0, 10.0, 20.0, None]  # None = 사진만 (배수 0)
+POOL_IMAGE_WEIGHTS = [0.0, 2.5, 5.0, 10.0, 15.0, 20.0, None]  # None = 사진만 (배수 0)
 TOP_PER_VARIANT = 4
 N_RANDOM = 3
 
@@ -51,13 +60,15 @@ def split(v):
     return set(v.split("|")) if v else set()
 
 
-def load_products():
+def load_products(include_all=False):
+    """include_all: 추천 후보가 아닌 상품도 (카탈로그 정제 뒤에 예전 과제를 다시 계산할 때)"""
     rows = {}
     with (BACKEND / "products.csv").open(encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            if r["category"] in TARGETS and r["recommendable"] == "true":
+            if r["category"] in TARGETS and (r["recommendable"] == "true" or include_all):
                 rows[r["item_id"]] = {
                     "id": r["item_id"], "cat": r["category"], "name": r["name"] or r["title"][:70],
+                    "scope": r["scope"], "recommendable": r["recommendable"] == "true",
                     "reviews": int(r["review_count"] or 0),
                     "styles": split(r["styles"]), "colors": split(r["color_bases"]),
                     "finishes": split(r["finishes"]), "materials": split(r["materials"]),
@@ -76,11 +87,24 @@ def room_components(room, p):
     }
 
 
-def total(c, image_weight, scale=SCALE):
-    """image_weight=None 이면 사진만"""
+def piece_share(profile, p):
+    """사진 속 같은 품목 가구와의 어울림 (백엔드 pieceComponent 와 같은 규칙, 가중치 곱하기 전).
+    가구 묶음(scope 가 _furniture)만. 마감이 같으면 1, 소재만 같으면 0.5"""
+    if not p["scope"].endswith("_furniture"):
+        return 0.0
+    piece = next((f for f in profile.get("furniture", []) if f["category"] == p["cat"]), None)
+    if piece is None:
+        return 0.0
+    if set(piece["finishes"]) & p["finishes"]:
+        return 1.0
+    return 0.5 if set(piece["materials"]) & p["materials"] else 0.0
+
+
+def total(c, image_weight, scale=SCALE, piece_weight=0.0):
+    """image_weight=None 이면 사진만. 가구 점수도 백엔드처럼 배수(scale)를 곱한다"""
     if image_weight is None:
         return c["img"]
-    attr = sum(ROOM_WEIGHTS[k] * c["room"][k] for k in ROOM_WEIGHTS)
+    attr = sum(ROOM_WEIGHTS[k] * c["room"][k] for k in ROOM_WEIGHTS) + piece_weight * c.get("piece", 0.0)
     return scale * attr + image_weight * c["img"]
 
 
@@ -91,8 +115,8 @@ def label_photo_key(task):
     return key + (f"+{PHOTO_DIR}/{quote(task['mood'])}" if task.get("mood") else "")
 
 
-def ranked(cands, image_weight, scale=SCALE):
-    return sorted(cands, key=lambda c: (total(c, image_weight, scale), c["reviews"]), reverse=True)
+def ranked(cands, image_weight, scale=SCALE, piece_weight=0.0):
+    return sorted(cands, key=lambda c: (total(c, image_weight, scale, piece_weight), c["reviews"]), reverse=True)
 
 
 def main():
@@ -104,7 +128,7 @@ def main():
 
     photos = sorted(p for p in PHOTO_DIR.iterdir()
                     if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"} and not p.stem.endswith("_mood"))
-    assert photos, f"{PHOTO_DIR}/ 에 침실 사진을 넣어 주세요"
+    assert photos, f"{PHOTO_DIR}/ 에 사진을 넣어 주세요"
     pairs_file = PHOTO_DIR / "mood_pairs.json"
     pairs = json.loads(pairs_file.read_text(encoding="utf-8")) if pairs_file.exists() else {}
     jobs = [(p, None) for p in photos] + [(PHOTO_DIR / r, PHOTO_DIR / m) for r, m in pairs.items()]
@@ -140,7 +164,7 @@ def main():
                 chosen[r["item_id"]] = r
             cand_list = list(chosen.values())
             random.shuffle(cand_list)
-            top_now = products[ranked(rows, 10.0)[0]["item_id"]]["name"][:50]
+            top_now = products[ranked(rows, 15.0)[0]["item_id"]]["name"][:50]
             print(f"  {target:<10} 후보 {len(cand_list)}개 / 지금 1등: {top_now}")
             pool.append({"photo": photo.name, "mood": mood_photo.name if mood_photo else None,
                          "room": profile, "room_only": room, "target_cat": target, "candidates": cand_list})
@@ -155,12 +179,14 @@ def main():
         "target_cat": p["target_cat"],
         "candidates": [{"id": c["item_id"], "title": products[c["item_id"]]["name"][:70]} for c in p["candidates"]],
     } for p in pool]
-    OUT_HTML.write_text(HTML.replace("__DATA__", json.dumps(view, ensure_ascii=False)), encoding="utf-8")
+    html = (HTML.replace("__DATA__", json.dumps(view, ensure_ascii=False))
+            .replace("__TITLE__", SPACES[SPACE]["title"]).replace("__SPACE__", SPACE))
+    OUT_HTML.write_text(html, encoding="utf-8")
     print(f"라벨링 화면 → {OUT_HTML}")
 
 
 HTML = """<!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><title>침실 어울림 판단</title>
+<html lang="ko"><head><meta charset="utf-8"><title>__TITLE__ 어울림 판단</title>
 <style>
  body { font-family: -apple-system, sans-serif; margin: 20px; background: #f7f7f7; color: #222; }
  .top { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 14px; flex-wrap: wrap; }
@@ -198,7 +224,7 @@ HTML = """<!DOCTYPE html>
 </div>
 <script>
 const DATA = __DATA__;
-const KEY = "bedroom_fit_labels_v1";
+const KEY = "__SPACE___fit_labels_v1";
 let labels = {};
 try { labels = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
 let idx = 0;
@@ -232,7 +258,7 @@ function prev() { if (idx > 0) { idx--; render(); window.scrollTo(0,0); } }
 function download() {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(labels, null, 1)], {type: "application/json"}));
-  a.download = "bedroom_fit_labels.json"; a.click();
+  a.download = "__SPACE___fit_labels.json"; a.click();
 }
 render();
 </script></body></html>

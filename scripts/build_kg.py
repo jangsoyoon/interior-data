@@ -210,6 +210,9 @@ def main():
     parser.add_argument("--include-uninteracted", action="store_true",
                         help="상호작용이 없는 상품도 넣음 (방 꾸미기 카탈로그: k-core 를 통과 못 한 소품도 추천 대상)")
     parser.add_argument("--names", default=None, help="상품명 대응 파일 (fix_names.py 결과, item_id → 이름)")
+    parser.add_argument("--category-map", default=None,
+                        help="상품별 카테고리 바꾸기 (csv: item_id, after). v4a 상위 카테고리 정리용. "
+                             "가격대는 바꾸기 전 카테고리로 매겨 v3 와 같게 둔다 (카테고리만 바뀌도록)")
     args = parser.parse_args()
     out_dir = Path(args.out_dir)
     name_map = json.loads(Path(args.names).read_text(encoding="utf-8")) if args.names else {}
@@ -259,6 +262,21 @@ def main():
     kept_shades = {s for s, c in shade_count.items() if c >= MIN_SHADE_ITEMS}
 
     price_tiers = assign_price_tiers(items)
+
+    if args.category_map:
+        with open(args.category_map, encoding="utf-8") as f:
+            cmap = {r["item_id"]: r["after"] for r in csv.DictReader(f) if r["after"]}
+        changed = Counter()
+        for it in items:
+            new = cmap.get(it["item_id"])
+            if new and new != it["category_fine"]:
+                changed[(it["category_fine"], new)] += 1
+                it["category_fine"] = new
+        print(f"카테고리 바꿈 (--category-map): {sum(changed.values()):,}개, 가격대는 바꾸기 전 카테고리 기준")
+        cat_count = Counter(it["category_fine"] for it in items)
+        small = {c: n for c, n in cat_count.items() if n < MIN_CATEGORY_ITEMS}
+        if small:
+            print(f"  주의: 상품 {MIN_CATEGORY_ITEMS}개 미만인 카테고리 {small}")
 
     # ─────────────────────────────────────────
     # ③ 트리플 만들기

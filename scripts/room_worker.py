@@ -8,6 +8,7 @@
      - 대체: 로컬 Qwen2.5-VL (--backend qwen, API 키가 없을 때)
      표준 값 목록은 상품 태깅(pilot_vision.py)과 같다
   3. 공간 사진의 CLIP 벡터 (상품 이미지 임베딩과 같은 모델, 로컬에서 계산)
+     + 사진 속 가구마다 위치(box)를 잘라 만든 CLIP 벡터 (추구미 사진의 "+ 비슷한 상품")
   4. 결과 알림   POST /internal/room-analyses/{id}/result   (실패하면 /failure)
      /internal API는 X-Internal-Token 헤더가 필요하다 (.env 의 INTERIOR_INTERNAL_TOKEN = 백엔드와 같은 값)
   5. XACK (처리 완료 표시)
@@ -159,7 +160,7 @@ def merged_furniture(mood_pieces, room_pieces):
     분위기 사진의 가구를 우선한다. 분위기 사진을 올리고 침대를 찾는다면 그 사진 속 침대 같은 걸 원하는 것이라.
     분위기 사진에 없는 품목은 지금 방의 가구로 채운다 (없는 품목을 찾을 때는 지금 방과 맞추게).
     위치(box)는 사진마다 다르므로 합치면 의미가 없어서 분위기 사진 가구에도 그대로 두되 어느 사진 기준인지는 쓰지 않는다
-    (지금은 추천에 위치를 쓰지 않고, 추구미 사진 + 버튼은 사진 한 장씩 따로 분석한다)
+    (가구를 잘라낸 벡터는 합치기 전에 각 사진에서 만들어 붙여 두므로 섞이지 않는다. 추구미 사진은 한 장씩 따로 분석한다)
     """
     seen = {p["category"] for p in mood_pieces}
     return (mood_pieces + [p for p in room_pieces if p["category"] not in seen])[:MAX_FURNITURE]
@@ -193,11 +194,59 @@ class ClipEmbedder:
 
     def embed(self, photo_path):
         """공간 사진의 CLIP 벡터 (길이 1로 정규화, 512차원)"""
-        img = self.preprocess(Image.open(photo_path).convert("RGB")).unsqueeze(0).to(self.device)
+        return self.embed_image(Image.open(photo_path).convert("RGB"))
+
+    def embed_image(self, image):
+        """이미 연 사진(PIL)의 CLIP 벡터. 가구를 잘라낸 사진에도 쓴다"""
+        img = self.preprocess(image).unsqueeze(0).to(self.device)
         with self.torch.no_grad():
             v = self.model.encode_image(img)
             v = v / v.norm(dim=-1, keepdim=True)
         return v.cpu().float().numpy()[0]
+
+
+# 가구를 잘라낼 때 박스 둘레에 더하는 여유 (박스 크기 대비). 모델이 박스를 조금 좁게 잡는 경우가 있어 가장자리가 잘리지 않게
+CROP_PADDING = 0.04
+# 이보다 작게 잘리는 가구는 벡터를 만들지 않는다 (먼 곳의 작은 소품은 사진 비교가 의미 없음)
+MIN_CROP_SIDE = 48
+
+
+def crop_piece(image, box):
+    """box [x0, y0, x1, y1] (0~1) 부분을 잘라낸다. 너무 작으면 None"""
+    w, h = image.size
+    x0, y0, x1, y1 = box
+    pad_x, pad_y = (x1 - x0) * CROP_PADDING, (y1 - y0) * CROP_PADDING
+    left, top = max(0.0, x0 - pad_x) * w, max(0.0, y0 - pad_y) * h
+    right, bottom = min(1.0, x1 + pad_x) * w, min(1.0, y1 + pad_y) * h
+    if right - left < MIN_CROP_SIDE or bottom - top < MIN_CROP_SIDE:
+        return None
+    return image.crop((round(left), round(top), round(right), round(bottom)))
+
+
+def attach_piece_embeddings(pieces, photo_path, clip):
+    """
+    가구마다 그 위치를 잘라 CLIP 벡터를 붙인다 (추구미 사진의 "+ 비슷한 상품": 백엔드가 상품 사진과 비교).
+    박스는 그 가구가 나온 사진 기준이라, 분위기 사진의 가구는 분위기 사진에서 잘라야 한다 (합치기 전에 붙이는 이유)
+    """
+    if clip is None or not pieces:
+        return pieces
+    image = Image.open(photo_path).convert("RGB")
+    for piece in pieces:
+        crop = crop_piece(image, piece["box"]) if piece.get("box") else None
+        if crop is not None:
+            piece["embedding"] = [round(float(x), 6) for x in clip.embed_image(crop)]
+    return pieces
+
+
+def without_vectors(profile):
+    """로그에 찍을 때 벡터는 뺀다 (가구마다 512개라 읽을 수 없게 길어짐)"""
+    out = {k: v for k, v in profile.items() if k != "embedding"}
+    if "furniture" in out:
+        out["furniture"] = [
+            {**{k: v for k, v in p.items() if k != "embedding"}, **({"벡터": True} if "embedding" in p else {})}
+            for p in out["furniture"]
+        ]
+    return out
 
 
 class RoomAnalyzer:
@@ -305,11 +354,14 @@ def handle(job_id, analysis_id, args, analyzer):
         mood_photo = find_photo(args.photo_dir, analysis_id, "mood")
 
         room = analyzer.analyze(room_photo)
+        attach_piece_embeddings(room["furniture"], room_photo, analyzer.clip)
         mood = analyzer.analyze(mood_photo) if mood_photo else None
-        profile = merge_profiles(room, mood)
-        print(f"  공간 사진: {json.dumps(room, ensure_ascii=False)}")
         if mood:
-            print(f"  분위기 사진: {json.dumps(mood, ensure_ascii=False)}")
+            attach_piece_embeddings(mood["furniture"], mood_photo, analyzer.clip)
+        profile = merge_profiles(room, mood)
+        print(f"  공간 사진: {json.dumps(without_vectors(room), ensure_ascii=False)}")
+        if mood:
+            print(f"  분위기 사진: {json.dumps(without_vectors(mood), ensure_ascii=False)}")
 
         # 공간 사진 벡터. 분위기 사진이 있으면 분위기 쪽으로 기울인 가중 평균 방향 (지금 공간 35% + 원하는 느낌 65%)
         if analyzer.clip is not None:
@@ -320,8 +372,7 @@ def handle(job_id, analysis_id, args, analyzer):
             profile["embedding"] = [round(float(x), 6) for x in vec]
 
         notify(args.api, analysis_id, "result", profile)
-        summary = {k: v for k, v in profile.items() if k != "embedding"}
-        print(f"  완료 {analysis_id} ({time.time() - started:.1f}초) {json.dumps(summary, ensure_ascii=False)}"
+        print(f"  완료 {analysis_id} ({time.time() - started:.1f}초) {json.dumps(without_vectors(profile), ensure_ascii=False)}"
               + (" + 이미지 벡터" if "embedding" in profile else ""))
     except Exception as e:
         print(f"  실패 {analysis_id}: {e}")
