@@ -1,0 +1,171 @@
+전체 75,555개: ADULT 74,544, KIDS 886, BABY 125
+
+품목별 KIDS·BABY 수 (하나라도 있는 품목, KIDS+BABY 많은 순)
+품목                                         KIDS   BABY      전체
+Beds                                        140      1    3000
+Desk Clocks                                 132      4    1500
+Area Rugs                                    77     20    1500
+Bookends                                     68      4    1078
+Bookcases                                    60      3    3000
+Wall Art                                     48     14    1500
+Curtains                                     49     11    1500
+Dressers                                     39      8    2032
+Floating Shelves                             17     22    1500
+String Lights                                29      5    1500
+Wall Clocks                                  28      3    1500
+Dinnerware                                   27      4    3596
+Throw Pillow Covers                          22      3    3000
+Tumblers & Water Glasses                     19      2    1567
+Throws                                       13      5    3000
+Nightstands                                  15      0    1708
+Vanities                                     15      0    1459
+Picture Frames                                6      6    1500
+Serveware                                     8      4    3983
+Place Mats                                    9      0     795
+Candleholders                                 7      1    1500
+Chopsticks                                    8      0     231
+Desk Chairs                                   7      0    3000
+Desks                                         6      0    3000
+Wall Mirrors                                  3      2    1500
+Duvet Cover Sets                              5      0    3000
+Chairs                                        4      0    1415
+Cups, Mugs, & Saucers                         4      0    1816
+Comforter Sets                                3      0    3000
+Tablecloths                                   3      0    1365
+Flatware Sets                                 3      0     844
+Mixed Drinkware Sets                          3      0     466
+Teapots & Coffee Servers                      3      0     581
+Table & Chair Sets                            2      0     481
+Quilt Sets                                    0      1    3000
+Cloth Napkins                                 0      1     326
+Forks                                         1      0     164
+Tables                                        1      0     518
+Serving Sets                                  1      0     269
+Spoons                                        1      0     585
+Condiment Squeeze Bottles                     0      1     105
+
+[KIDS] 무작위 20개 / 이 클래스 후보 886개
+- Sonic Cupcake Stand, Hedgehog Themed Birthday Party Decorations, Sonic Party Supplies Table Centerpiece Decor,
+    → KIDS | 단어: kids | 캐릭터 생일파티 케이크 스탠드
+- Alarm Clock for Kids, Bunny Night Light Alarm Clock for Girls Boys Teens Bedroom, Children's Sleep Trainer, 6 
+    → KIDS | 단어: boys, children, girls, kids, teens | 토끼 아동 수면 알람시계
+- Harper & Bright Designs Twin Over Twin Bunk Bed with Roof, Wooden House Bed with Window, Guardrail, Ladder for
+    → KIDS | 단어: boys, girls, kids, teens | 아이용 집 모양 침대
+- Unicorn Alarm Clock for Girls Kids, Cute Bedroom Decoration, Non Ticking Silent Second Hand, w/Backlight Super
+    → KIDS | 단어: girls, kids | 유니콘 아동용 알람시계
+- Delta Children's Epic 3-Drawer Dresser, Choose Your Finish
+    → KIDS | 단어: children | 아동용 서랍장
+- Danxee Wood Twin Bed Frame with Headboard and Footboard, Platform Bed Frame Mattress Foundation with Wood Slat
+    → KIDS | 단어: kids, teens | 아이·청소년용 침대 프레임
+- Aoparts Kids 360° Rotating Bookshelf, Kids Bookshelf and Toy Organizer, Toy Organizer, Space-Saving Multi-Func
+    → KIDS | 단어: children, kids | 아이방용 장난감 책장
+- Anime Pillowcase Pillow Case Cover MHA Toddler Pillow Case Comic Throw Pillow Covers 12x19 Inches for Decorati
+    → KIDS | 단어: toddler | 애니메이션 캐릭터 아동 베개
+- Bundle 2pcs Decor Resin Astronaut Bookends Decor Kids Bedroom Astronaut Toys Outer Space Themed Astronaut Figu
+    → KIDS | 단어: kids | 아이방 우주인 장식품
+- Wedgwood Boy's Peter Rabbit Single Handled Mug, White and Blue
+    → KIDS | 단어: boy | 피터래빗 캐릭터 어린이 머그
+- Zak Designs Beauty and The Beast Kid's Tumbler, 1 Count (Pack of 1), Red,Green
+    → KIDS | 단어: kid | 미녀와 야수 아동용 텀블러
+- Donco Kids Slide Only, Grey - Compatible Low Loft Beds Only
+    → KIDS | 단어: kids | 어린이용 낮은 로프트 침대 슬라이드
+- Hannah Linen Twin Fleece Blanket - Super Soft Plush Toddler Blanket for Bed - Lightweight & Warm Fuzzy Microfi
+    → KIDS | 단어: toddler | 유아 침대용 담요
+- KKUYI Kids Alarm Clock with Night Light, Cute Bunny Toddler Clock, Children Sleep Training Clock 2 Alarm Setti
+    → KIDS | 단어: baby, children, kids, toddler | 토끼 디자인 유아용 알람시계
+- EnHomee Tall Dresser for Bedroom, 12 Drawer Dresser for Bedroom, Fabric Dresser & Chest of Drawers for Bedroom
+    → KIDS | 단어: baby, kids | 핑크 아동방 서랍장
+- OUTWIT Kids Alarm Clock, Wake Up Digital Clock for Kids, 7 Colors Changing Light Bedside Clock for Boys Girls 
+    → KIDS | 단어: boys, girls, kids | 아이용 디지털 알람시계
+- HQAYW Modern Fluffy Area Rug, Shaggy Rugs for Bedroom Living Room Ultra Soft Shag Fur Carpets for Kids Girls N
+    → KIDS | 단어: girls, kids, nursery | 키즈·너서리용 핑크 러그
+- Harper & Bright Designs Bunk Bed Twin Over Twin, Wood Twin Bunk Bed Frame with Stairway Trundle and Storage Dr
+    → KIDS | 단어: kids, teen | 아이·청소년용 이층침대
+- VAlinks Adjustable Bookends for Kids, Folding Cartoon Student Metal Book Racks, Book Holder for Heavy Books, M
+    → KIDS | 단어: kids | 만화풍 학생용 책꽂이
+- Magical Wizard Fantasy Kids Room Fire Dragon Picture 8x10 Four Set Wall Decor Art Print Posters
+    → KIDS | 단어: kids | 아이 방 판타지 드래곤 포스터
+
+[BABY] 무작위 20개 / 이 클래스 후보 125개
+- 3 Drawer Dresser Chest White Dresser for Bedroom, Wood Dresser Chest with Storage Drawer, Kid Dresser Storage 
+    → BABY | 단어: baby, kid | 베이비 드레서 명시, 아기 방 용도
+- Mud Pie Planked Wood Distressed Frame Baby Nursery Décor, Pink, 3.5" x 3.5"
+    → BABY | 단어: baby, nursery | 아기방 나무 액자 장식
+- 15 inch Clear Acrylic Floating Wall Ledge Shelf Display,4pcs Wall Mounted Nursery Kids Bookshelf Invisible Spi
+    → BABY | 단어: kids, nursery | 아기방 선반
+- Delta Children 3 Drawer Dresser, Greenguard Gold Certified, Grey
+    → BABY | 단어: children | 아기용 서랍장, 육아 브랜드
+- Decorative Floating Book Shelves for Nursery, Kids Bedroom, Teen, Home Decor - Mounted Wall Shelf, Cute Star D
+    → BABY | 단어: kids, nursery, teen | 아기방·어린이방용 별 선반
+- Sliding Lock, U Shaped Baby Safety Child Cabinet Locks for Handles, Knobs, Doors (4 Pack, White)
+    → BABY | 단어: baby, child | 아기 안전용 서랍 잠금장치
+- Bassinet Sheets Organic Cotton Softness for Boys, Breathable Bassinet Fitted Sheets Sets 3 Pack, Fit for Bassi
+    → BABY | 단어: boys | 신생아 바시넷 침대 시트
+- GuirLED Nomads - ﻿String Light Garland LED USB - Fairy Ligh - Wireless Remote Control - Baby Nightlight 2h - A
+    → BABY | 단어: baby | 아기 수면등 기능 조명
+- AZSKY Light Walnut Floating Bookshelf for Nursery 24 Inch Wall Mount Baby Girl Nursery Bookshelves Wooden Spic
+    → BABY | 단어: baby, girl, nursery | 아기방용 선반
+- Stiio Blue and Grey Branch Blackout Curtain for Bedroom Living Room Tree Fashion Print White Curtain Energy Ef
+    → BABY | 단어: nursery | 아기방용 암막 커튼
+- Indi by Kishu Baby - GOTS Certified 100% Organic Cotton Washable Mini Cloth Napkin Sets - Set of 12 Fairtrade 
+    → BABY | 단어: baby | 유기농 아기용 냅킨
+- Fjfz Blush Pink and Gold Nursery You're So Loved Motivational Sign Inspirational Quote Cotton Linen Home Decor
+    → BABY | 단어: nursery | 아기방 쿠션 문구 디자인
+- Pure White Grommet Curtains Themal Insulated Nursery & Infant Care Curtains Each Panel 42" W x 84" L (Set of 2
+    → BABY | 단어: infant, nursery | 신생아 방 커튼
+- MBYD White Floating Bookshelf Nursery Book Shelves Solid Wooden 24 Inch Wall Mounted Shelves for Clothing Rack
+    → BABY | 단어: nursery | 아기방 육아용 벽선반
+- Joolz Footboard - Accessory for Stroller - Stroll with Two Children - Easy to Store - Spacious & Stable - Fold
+    → BABY | 단어: children | 유모차 발판 액세서리
+- Arbosofe Fluffy Soft Area Rugs for Bedroom Living Room, Black Shaggy Rugs 8 x 10 Feet, Carpet for Kids Room, T
+    → BABY | 단어: baby, dorm, kids, nursery | 아기방·놀이방 겸용 러그
+- Wake Up Light Alarm Clock for Kids 7-12, Ok to Wake Clock for Kids 3-6, Toddler Sleep Trainer, Digital Alarm C
+    → BABY | 단어: boys, girls, kids, teens, toddler | 유아 수면 교육 알람
+- L & O Goods Safari Animals Inspirational Nursery Décor | Baby Boy & Girl Wall Art Watercolor Prints | Set of 4
+    → BABY | 단어: baby, boy, girl, kids, nursery | 아기방 사파리 동물 포스터
+- ArtbyHannah 4 Pack 8x10 Inch Unframed Pink Wall Art Print Poster Artwork Decor for Teen Gilrs Bedroom or Baby 
+    → BABY | 단어: baby, girl, nursery, teen | 아기 놀이방·신생아방 포스터
+- ANRXNCY Wall Mount Nursery Bookshelves, Wood Floating Bookshelf Photo Display,Rustic Floating Shelves for Baby
+    → BABY | 단어: baby, nursery | 아기방용 벽걸이 책장
+
+[ADULT] 무작위 20개 (후보 단어가 있는데 ADULT 로 본 상품) / 이 클래스 후보 2,891개
+- Marksson - Crosby Silent Wall Clock - 12 inch Quartz No-Ticking Wall Clock - Stainless Steel, Premium Grade - 
+    → ADULT | 단어: kids | 일반 미니멀 벽시계
+- Somdot Dresser for Bedroom with 5 Drawers, Wide Storage Chest of Drawers with Removable Fabric Bins for Closet
+    → ADULT | 단어: nursery | 일반 서랍장
+- Modern Vanity Set with Lighted Mirror&Stool, Makeup Vanity Dressing Table with Touch Screen Mirror 3 Large Sto
+    → ADULT | 단어: girls | 성인 여성용 화장대
+- YOURLITE Vanity Set with Lighted Mirror, 3 Lighting Modes Sturdy Metal Table Legs & Cushioned Stool, Vanity Ta
+    → ADULT | 단어: girls | 여성용 화장대 세트
+- VASAGLE Nightstand with Drawer, End Table, Bed Side Table, Small Table, Tall Night Stand with Fabric Storage a
+    → ADULT | 단어: dorm | 일반 침대 협탁
+- Skull Tumbler Stainless Steel Travel mug 20oz Blue Skull Floral Vacuum Insulated Tumbler with Lid Double Wall 
+    → ADULT | 단어: kids | 스컬 무늬 일반 텀블러
+- Giantex Metal Loft Bed Frame, Twin Size Bunk Bed with Bilateral Ladders, Guardrails, Desk and Bookcase, Space-
+    → ADULT | 단어: boys, girls, teens | 성인·청소년 겸용 로프트 침대
+- Trends International Puppies Cuties Wall Poster 22.375" x 34", Dormitory
+    → ADULT | 단어: dormitory | 기숙사용 강아지 포스터
+- MAFOROB Twin Size Daybed with Trundle and 2 Storage Drawers, Wood Captain's Bed for Kids Teens or Adults, Gray
+    → ADULT | 단어: kids, teens | 성인도 쓰는 침대 겸용 프레임
+- Digital Alarm Clock Radio with Dual USB Charging Port, Dual Alarm Clock with 12 White Noise for Adults & Kids,
+    → ADULT | 단어: kids | 성인과 어린이 공용 알람시계
+- Tangkula 2-Tier Folding Desk w/Large Desktop & Top Shelf, No-Assembly-Required Laptop Table, Modern Computer D
+    → ADULT | 단어: dorm | 기숙사·사무실용 접이식 책상
+- ASYOURWISH Sunflower Cow Print Throw Blanket for Couch, Cow Oil Painting Rustic Farmhouse Picture Lightweight 
+    → ADULT | 단어: baby, kids | 성인·아동 공용 담요
+- Giantex Vanity Table Set with Oval Mirror and 4 Drawers, Makeup Dressing Table with Cushioned Stool, Wooden Ma
+    → ADULT | 단어: girls | 성인 여성용 화장대
+- Nicehill Dresser for Bedroom with 5 Drawers, Storage Drawer Organizer, Wide Chest of Drawers for Closet, Cloth
+    → ADULT | 단어: baby, kids | 범용 수납 서랍장
+- CHAINUPON® 20 Cotton Ball String Fairy Night Lights Kid Bedroom Home Nursery Decor Boys Girls Plug in Lights (
+    → ADULT | 단어: boys, girls, kid, nursery | 일반 실내 장식 조명
+- BoWay 3＂Desk & Shelf Clock Red Fox Animal Digital Alarm Clock with Led Lights Table Clock for Kids Teenagers A
+    → ADULT | 단어: kids, teenagers | 청소년·성인 겸용 여우 알람시계
+- Decorative Throw Blankets: Soft Plush Lively Rose Floral Accent for Sofa Couch Chair Bed or Dorm, Colored: Nav
+    → ADULT | 단어: dorm | 장식용 꽃무늬 담요
+- IHOMESAVVY Color Changing Cups – Premium Cups with Straws for Adults and Kids – 24oz Reusable Plastic Tumblers
+    → ADULT | 단어: kids | 성인 포함 일반 컵
+- JYFLZQ Rose Gold Sequin Tablecloth 50" Round Sparkly Drape Table Cloths Table Cover Overlay for Wedding Birthd
+    → ADULT | 단어: baby | 파티용 식탁보
+- Clocky Alarm Clock on Wheels (Original) |Extra Loud for Heavy Sleeper (Adult or Kid Bed-Room Robot Clockie) Fu
+    → ADULT | 단어: kid | 성인도 쓰는 바퀴 알람시계

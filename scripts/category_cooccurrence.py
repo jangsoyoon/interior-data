@@ -13,6 +13,8 @@
 실행 (interior-data 폴더에서):
     python scripts/category_cooccurrence.py
     python scripts/category_cooccurrence.py --room   # 방 꾸미기 (interim/room/ 의 파일 사용)
+    # v4a: 상위 카테고리 정리 뒤 카테고리로
+    python scripts/category_cooccurrence.py --category-map interim/v4a/category_map.csv --out interim/v4a/category_pairs.csv
 """
 import argparse
 import csv
@@ -32,6 +34,9 @@ def main():
     global ITEMS_FILE, INTERACTIONS_FILE, OUT_FILE
     parser = argparse.ArgumentParser()
     parser.add_argument("--room", action="store_true", help="방 꾸미기: 카탈로그 상품의 전체 리뷰로 계산")
+    parser.add_argument("--category-map", default=None,
+                        help="상품별 카테고리 바꾸기 (csv: item_id, after). v4a 상위 카테고리 정리용")
+    parser.add_argument("--out", default=None, help="출력 파일 (기본: interim/category_pairs.csv)")
     args = parser.parse_args()
     furniture_scopes = {"dining_furniture"}
     if args.room:
@@ -40,13 +45,21 @@ def main():
         OUT_FILE = Path("interim/room/category_pairs.csv")
         furniture_scopes = {"bedroom_furniture", "office_furniture"}
 
+    if args.out:
+        OUT_FILE = Path(args.out)
+    cmap = {}
+    if args.category_map:
+        with open(args.category_map, encoding="utf-8") as f:
+            cmap = {r["item_id"]: r["after"] for r in csv.DictReader(f) if r["after"]}
+
     # ① 상품 → 카테고리, 카테고리 → 범위
     item_cat, cat_scope = {}, {}
     with ITEMS_FILE.open(encoding="utf-8") as f:
         for line in f:
             it = json.loads(line)
-            item_cat[it["item_id"]] = it["category_fine"]
-            cat_scope[it["category_fine"]] = it["scope"]
+            cat = cmap.get(it["item_id"], it["category_fine"])
+            item_cat[it["item_id"]] = cat
+            cat_scope[cat] = it["scope"]
 
     # ② 사용자별로 산 카테고리 집합
     user_cats = defaultdict(set)

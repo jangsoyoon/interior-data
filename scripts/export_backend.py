@@ -3,7 +3,8 @@
 
 출력 (out/backend/)
   products.csv          상품 1행 = item_id, name, title, category, scope, image_url,
-                        review_count, average_rating, rating_number, recommendable, attributes(JSON)
+                        review_count, average_rating, rating_number, recommendable, audience, attributes(JSON)
+                        audience = ADULT / KIDS / BABY (scripts/audience_tags.py → interim/audience_tags.jsonl)
                         attributes = {"styles": [...], "finishes": [...], "colors": [{"name","base"}],
                                       "materials": [...], "priceTier": "PREMIUM", "brand": "..."}
   complements.csv       품목 연결표 = anchor_category, target_category, sort_order
@@ -15,6 +16,8 @@
 
 실행 (interior-data 폴더에서):
     python scripts/export_backend.py
+    # v4a (상위 카테고리 정리): 합본 KG 를 --category-map 으로 다시 만든 뒤
+    DATA_DIR=interim/v3 KG_DIR=out/interior_v4a/raw PAIRS_FILE=interim/v4a/category_pairs.csv python scripts/export_backend.py
 """
 import csv
 import json
@@ -36,6 +39,8 @@ from recommend_demo import (
 )
 
 OUT_DIR = Path("out/backend")
+# 누구를 위한 상품인지 (ADULT / KIDS / BABY). scripts/audience_tags.py 가 만든다
+AUDIENCE_FILE = Path("interim/audience_tags.jsonl")
 # ── 백엔드 카탈로그 정제 (SPiKE 데이터셋과 무관, 추천 후보 여부만 바꾼다. 상품은 products.csv 에 남김) ──
 # 추천 후보 기준: recommend_demo.is_good_candidate(평점 4.0·평점 수 20·시즌 상품 제외) 위에 더 엄격하게
 MIN_RATINGS_BACKEND = 50
@@ -80,6 +85,9 @@ def refine_candidates(rows):
     for r in rows:
         if not r["base_ok"]:
             continue
+        if r["category"] in NON_RECOMMENDABLE_CATEGORIES:
+            reasons["식기가 아닌 상품 (Other Dining Accessories)"] += 1
+            continue
         if CUSTOM_PATTERN.search(r["title"]) or (
                 COLLAGE_PATTERN.search(r["title"]) and r["category"] not in COLLAGE_OK_CATEGORIES):
             reasons["맞춤 제작·부속품"] += 1
@@ -108,6 +116,11 @@ def refine_candidates(rows):
             best[k] = r
     reasons["같은 상품 변형"] += len(kept) - len(best)
     return {r["item_id"] for r in best.values()}, reasons, sorted(relaxed)
+
+
+# 품목 전체를 추천 후보에서 빼는 카테고리 (상품은 products.csv 에 남김). 품목 연결표에서도 뺀다
+#  - Other Dining Accessories: v4a 상위 카테고리 정리에서 식기가 아니라고 본 상품 (음식 덮개, 커피 메이커, 혈압계 등)
+NON_RECOMMENDABLE_CATEGORIES = {"Other Dining Accessories"}
 
 
 PRICE_TIER = {"Budget": "BUDGET", "Mid-Range": "MID_RANGE", "Premium": "PREMIUM", "Luxury": "LUXURY"}
@@ -156,6 +169,12 @@ def main():
             "review_count": popularity[iid], "base_ok": is_good_candidate(it) and iid not in off_category,
         })
     candidates, reasons, relaxed = refine_candidates(base_rows)
+
+    with AUDIENCE_FILE.open(encoding="utf-8") as f:
+        audience = {r["item_id"]: r["audience"] for r in map(json.loads, f)}
+    no_audience = [r["item_id"] for r in base_rows if r["item_id"] not in audience]
+    if no_audience:
+        raise SystemExit(f"{AUDIENCE_FILE} 에 없는 상품 {len(no_audience)}개 (예: {no_audience[:5]}) → audience_tags.py 를 다시 돌려 주세요")
     print(f"추천 후보: 기존 기준 {sum(r['base_ok'] for r in base_rows):,}개 → 정제 후 {len(candidates):,}개")
     for k, v in reasons.items():
         print(f"  빠짐 - {k}: {v:,}개")
@@ -165,7 +184,7 @@ def main():
     with (OUT_DIR / "products.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["item_id", "name", "title", "category", "scope", "image_url",
-                    "review_count", "average_rating", "rating_number", "recommendable",
+                    "review_count", "average_rating", "rating_number", "recommendable", "audience",
                     "styles", "finishes", "color_names", "color_bases", "materials", "price_tier", "brand",
                     "attributes"])
         for iid, rels in attrs.items():
@@ -190,7 +209,7 @@ def main():
             w.writerow([
                 iid, short_names.get(iid, it["title"][:80]), it["title"], item_cat[iid], it["scope"],
                 it.get("image_url") or "", popularity[iid], it.get("average_rating") or "",
-                it.get("rating_number") or "", str(recommendable).lower(),
+                it.get("rating_number") or "", str(recommendable).lower(), audience[iid],
                 join(attributes["styles"]), join(attributes["finishes"]),
                 join(c["name"] for c in colors), join(c["base"] for c in colors),
                 join(attributes["materials"]), attributes["priceTier"] or "", attributes["brand"] or "",
@@ -200,7 +219,7 @@ def main():
             n_recommendable += recommendable
 
     # ② 품목 연결표 (recommend_demo.py와 같은 규칙)
-    categories = sorted(set(item_cat.values()))
+    categories = sorted(set(item_cat.values()) - NON_RECOMMENDABLE_CATEGORIES)
     targets_of = build_complements(set(categories), cat_scope)
     n_complements = 0
     with (OUT_DIR / "complements.csv").open("w", encoding="utf-8", newline="") as f:

@@ -14,7 +14,12 @@
     python scripts/make_fit_task.py
     python -m http.server 8000  →  http://localhost:8000/fit_label_tool.html
     끝나면 '결과 다운로드' → fit_labels.json 을 interior-data 폴더에 넣기
+
+추가 과제 (v2, 기존 20과제의 기준·후보 상품은 기준 상품으로 쓰지 않음, 기존 파일·브라우저 저장은 건드리지 않음):
+    PYTHONPATH=scripts .venv/bin/python scripts/make_fit_task.py --v2
+    → interim/fit_pool_v2.json, fit_label_tool_v2.html, 다운로드 파일 fit_labels_v2.json
 """
+import argparse
 import json
 import random
 from collections import defaultdict
@@ -45,10 +50,30 @@ TASKS = [
     ("Dinnerware", "Flatware Sets", 4),
     ("Dinnerware", "Place Mats", 4),
 ]
+# v2: 새 25과제 (후보 뽑는 방식은 같고, 시드·출력 파일·브라우저 저장 키만 다름)
+TASKS_V2 = [
+    ("Tables", "Chairs", 10),
+    ("Chairs", "Tables", 5),
+    ("Dinnerware", "Flatware Sets", 5),
+    ("Dinnerware", "Place Mats", 5),
+]
+V2 = {"pool": Path("interim/fit_pool_v2.json"), "html": Path("fit_label_tool_v2.html"), "seed": 2027,
+      "key": "fit_labels_v2", "download": "fit_labels_v2.json"}
 
 
 def main():
-    random.seed(2026)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--v2", action="store_true", help="새 25과제 (기존 20과제와 겹치지 않는 기준 상품)")
+    a = ap.parse_args()
+    tasks, pool_file, out_html, key, download = TASKS, POOL_FILE, OUT_HTML, "fit_labels_v1", "fit_labels.json"
+    exclude = set()
+    if a.v2:
+        tasks, pool_file, out_html, key, download = TASKS_V2, V2["pool"], V2["html"], V2["key"], V2["download"]
+        old = json.loads(POOL_FILE.read_text(encoding="utf-8"))
+        exclude = {t["anchor"] for t in old} | {c["item_id"] for t in old for c in t["candidates"]}
+        random.seed(V2["seed"])
+    else:
+        random.seed(2026)
     aux_name, attrs, shade_base, item_cat, popularity = load_kg()
     emb = np.load(IMAGE_EMB).astype(np.float32)
     emb_index = {iid: i for i, iid in enumerate(json.loads(IMAGE_EMB_IDS.read_text()))}
@@ -66,8 +91,9 @@ def main():
             by_cat[cat].append(iid)
 
     pool = []
-    for a_cat, t_cat, n in TASKS:
+    for a_cat, t_cat, n in tasks:
         anchors, cands = by_cat.get(a_cat, []), by_cat.get(t_cat, [])
+        anchors = [x for x in anchors if x not in exclude and x not in {p["anchor"] for p in pool}]
         if not anchors or not cands:
             print(f"건너뜀: {a_cat} → {t_cat} (상품 없음: 기준 {len(anchors)}, 후보 {len(cands)})")
             continue
@@ -100,9 +126,9 @@ def main():
             random.shuffle(cand_list)
             pool.append({"anchor": anchor, "anchor_cat": a_cat, "target_cat": t_cat, "candidates": cand_list})
 
-    POOL_FILE.write_text(json.dumps(pool, ensure_ascii=False), encoding="utf-8")
+    pool_file.write_text(json.dumps(pool, ensure_ascii=False), encoding="utf-8")
     n_cands = sum(len(p["candidates"]) for p in pool)
-    print(f"기준 상품 {len(pool)}개 / 후보 {n_cands}개 → {POOL_FILE}")
+    print(f"기준 상품 {len(pool)}개 / 후보 {n_cands}개 → {pool_file}")
 
     # 화면용 데이터 (점수·출처 없이 이름과 이미지만)
     view = [{
@@ -110,8 +136,10 @@ def main():
         "target_cat": p["target_cat"],
         "candidates": [{"id": c["item_id"], "title": meta[c["item_id"]]["title"][:70]} for c in p["candidates"]],
     } for p in pool]
-    OUT_HTML.write_text(HTML.replace("__DATA__", json.dumps(view, ensure_ascii=False)), encoding="utf-8")
-    print(f"라벨링 화면 → {OUT_HTML}")
+    html = HTML.replace("__DATA__", json.dumps(view, ensure_ascii=False)).replace(
+        'const KEY = "fit_labels_v1"', f'const KEY = "{key}"').replace('a.download = "fit_labels.json"', f'a.download = "{download}"')
+    out_html.write_text(html, encoding="utf-8")
+    print(f"라벨링 화면 → {out_html}")
 
 
 HTML = """<!DOCTYPE html>
