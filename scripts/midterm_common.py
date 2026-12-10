@@ -13,12 +13,15 @@
 """
 import csv
 import json
+import os
 from pathlib import Path
 
 import numpy as np
 
 PRODUCTS = Path("out/backend/products.csv")
-SPIKE_DIRS = {"dining": Path("out/spike/interior_dining_v3"), "room": Path("out/spike/interior_room_v1")}
+# 방 꾸미기 벡터는 환경 변수 SPIKE_ROOM_DIR 로 바꿔 끼워 비교한다 (예: out/spike/interior_room_v4b_mu3)
+SPIKE_DIRS = {"dining": Path("out/spike/interior_dining_v3"),
+              "room": Path(os.environ.get("SPIKE_ROOM_DIR", "out/spike/interior_room_v1"))}
 PRICE_ORDER = {"BUDGET": 0, "MID_RANGE": 1, "PREMIUM": 2, "LUXURY": 3}
 W = {"style": 3.0, "image": 10.0, "color": 3.0, "finish": 2.0, "material": 1.5, "price": 1.0, "brand": 1.0}
 

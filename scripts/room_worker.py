@@ -136,7 +136,7 @@ def merge_profiles(room, mood):
     올리면 색 3칸이 모두 방의 White·Beige·Brown으로 채워져 분위기 색이 전부 빠졌다.
     """
     if mood is None:
-        return room
+        return {**room, "furniture": with_source(room.get("furniture", []), "room")}
 
     def merged(first, first_n, second, second_n, limit):
         out = []
@@ -151,19 +151,26 @@ def merge_profiles(room, mood):
         "finishes": merged(mood["finishes"], 1, room["finishes"], 1, 2),
         "materials": with_metal_family(merged(mood["materials"], 2, room["materials"], 1, 3)),
         "accentColors": merged(mood.get("accentColors", []), 3, room.get("accentColors", []), 1, 3),
-        "furniture": merged_furniture(mood.get("furniture", []), room.get("furniture", [])),
+        "furniture": merged_furniture(with_source(mood.get("furniture", []), "mood"),
+                                      with_source(room.get("furniture", []), "room")),
     }
+
+
+def with_source(pieces, source):
+    """가구가 어느 사진에서 나왔는지 (room: 지금 방, mood: 분위기 사진). 위치(box)는 그 사진 기준이라
+    화면이 다른 사진 위에 그리거나 "우리 방에 있는 가구"로 잘못 보여 주지 않게 한다"""
+    return [{**p, "source": source} for p in pieces]
 
 
 def merged_furniture(mood_pieces, room_pieces):
     """
-    분위기 사진의 가구를 우선한다. 분위기 사진을 올리고 침대를 찾는다면 그 사진 속 침대 같은 걸 원하는 것이라.
-    분위기 사진에 없는 품목은 지금 방의 가구로 채운다 (없는 품목을 찾을 때는 지금 방과 맞추게).
-    위치(box)는 사진마다 다르므로 합치면 의미가 없어서 분위기 사진 가구에도 그대로 두되 어느 사진 기준인지는 쓰지 않는다
+    두 사진의 가구를 모두 남긴다 (같은 품목이 양쪽에 있어도). 어느 쪽을 따를지는 사용자가 결과 화면에서 고른다:
+    "추구미에서 무엇을 가져올까요?"에서 고른 품목은 분위기 사진의 가구를, 나머지는 지금 방의 가구를 기준으로 찾는다.
+    이전에는 같은 품목이면 분위기 사진 것만 남겨서, 내 방 침대가 결과에서 사라졌다.
+    가구마다 source(room/mood)가 붙어 있어 섞이지 않는다. 사진마다 최대 MAX_FURNITURE개, 지금 방 가구가 앞에 온다
     (가구를 잘라낸 벡터는 합치기 전에 각 사진에서 만들어 붙여 두므로 섞이지 않는다. 추구미 사진은 한 장씩 따로 분석한다)
     """
-    seen = {p["category"] for p in mood_pieces}
-    return (mood_pieces + [p for p in room_pieces if p["category"] not in seen])[:MAX_FURNITURE]
+    return room_pieces[:MAX_FURNITURE] + mood_pieces[:MAX_FURNITURE]
 
 
 # 공간 사진 벡터에서 분위기 사진의 비중 (나머지는 지금 방). 분위기 쪽으로 기울인다
