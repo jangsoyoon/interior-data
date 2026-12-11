@@ -6,7 +6,7 @@
   text   텍스트 프로필: 상품명 + 카테고리 + 태그 문장의 SimCSE 임베딩 (build_text_profiles.py)
   spike  팀원 SPiKE 상품 벡터 (out/spike/interior_dining_v3, interior_room_v1). 64차원, 내적용이라 정규화해서 코사인으로
 
-서비스 규칙 (interior-recommender Scoring.kt 를 그대로 옮김, 2026-12-04 기준 rules-20261202-piece2)
+서비스 규칙 (interior-api Scoring.kt 를 그대로 옮김, 2026-12-04 기준 rules-20261202-piece2)
   tag_points(a, c)    기준 상품 ↔ 후보의 태그 점수: 스타일 3, 색 3×겹친 비율, 마감 2, 소재 1.5, 가격대 1(한 단계 0.5), 브랜드 1
   service(a, c, img)  tag_points + 이미지 10 × (후보 카테고리 안 0~1 정규화한 이미지 유사도)
   piece_points(a, c, img)  「+ 비슷한 상품」(scoreForPiece) 을 기준 상품으로: 이미지 10 + 색 3×(겹친 색/기준 색 수) + 마감 2 + 소재 1.5

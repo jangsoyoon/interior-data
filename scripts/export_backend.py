@@ -1,5 +1,5 @@
 """
-백엔드(interior-recommender)가 읽을 데이터를 내보낸다.
+백엔드(interior-api)가 읽을 데이터를 내보낸다.
 
 출력 (out/backend/)
   products.csv          상품 1행 = item_id, name, title, category, scope, image_url,
