@@ -1,0 +1,17 @@
+<component name="libraryTable">
+  <library name="out">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/archive/out/export_interior_v4b_room_mu3_input.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/out/interior_v2_raw.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/out/interior_v4a_dining_raw.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/out/interior_v4b_dining_raw.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/out/interior_raw.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/out/interior_v3_dining_raw.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/out/interior_room_v1_raw.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/out/interior_v4a_room_raw.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/out/interior_v4b_room_raw.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

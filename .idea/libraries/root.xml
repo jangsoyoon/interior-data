@@ -1,0 +1,30 @@
+<component name="libraryTable">
+  <library name="root">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/archive/root/export_interior_room_v1.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/root/export_interior_room_v4a_layer3.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/root/export_interior_room_v4b_mu3_text.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/root/export_interior_dining_v3_holdout200_text_user.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/root/export_dining_v3_photo_projector_input.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/root/export_interior_room_v4b_layer2.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/root/export_interior_dining_v3_holdout200_e230_text.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/root/export_interior_room_v4b_layer2_text.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/root/export_interior_room_v4b_mu3_photo_projector.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/root/export_interior_room_v4b_layer2_text_user.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/root/export_interior_dining_v3_text_user.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/root/export_interior_dining_v3_holdout200_e230_text_user.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/root/export_interior_room_v4b_mu3_text_user.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/root/export_interior_dining_v3_holdout200_text.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/root/export_interior_dining_v3_text.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/root/export_interior_room_v4b_mu3.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/root/export_room_v4b_mu3_photo_projector_input.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/root/export_interior_dining_v3.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/root/export_interior_dining_v3_photo_projector.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/root/export_interior_room_v4a_layer2.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/root/export_interior_room_v4b_layer3.zip!/" />
+      <root url="jar://$PROJECT_DIR$/archive/root/export_interior_dining_v4a.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
