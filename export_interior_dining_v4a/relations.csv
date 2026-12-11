@@ -1,0 +1,9 @@
+relation,head_type,tail_type,sentence,reverse_sentence
+by_brand,item,aux,{head} is made by {tails},{tail} is the brand that makes {head}
+has_color,item,aux,{head} comes in {tails},{tail} is a color of {head}
+has_finish,item,aux,{head} has a {tails} finish,{tail} is the finish of {head}
+has_style,item,aux,{head} is designed in {tails} style,{tail} is the design style of {head}
+in_category,item,aux,{head} belongs to the {tails} category,{tail} is the product category of {head}
+in_price_range,item,aux,{head} is priced in the {tails} range for its category,{tail} is the price range of {head} within its category
+made_of,item,aux,{head} is made of {tails},{tail} is a material used in {head}
+shade_of,aux,aux,{head} is a shade of {tails},{tail} includes the shade {head}

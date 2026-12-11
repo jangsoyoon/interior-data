@@ -392,6 +392,9 @@ def handle(job_id, analysis_id, args, analyzer):
     return True
 
 
+BLOCK_MS = 5000   # 새 작업을 기다리는 시간 (XREADGROUP block)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--redis-host", default="localhost")
@@ -409,7 +412,11 @@ def main():
     if not os.environ.get("INTERIOR_INTERNAL_TOKEN"):
         print("경고: INTERIOR_INTERNAL_TOKEN 이 없어 백엔드가 결과 알림을 거절할 수 있습니다 (interior-data/.env)")
 
-    r = redis.Redis(host=args.redis_host, port=args.redis_port, decode_responses=True)
+    # 읽기 제한 시간(socket_timeout)은 XREADGROUP 의 block(5초)보다 넉넉히 길어야 한다.
+    # 짧거나 라이브러리 기본값에 맡기면 새 작업을 기다리는 동안 TimeoutError 로 워커가 죽는다.
+    r = redis.Redis(host=args.redis_host, port=args.redis_port, decode_responses=True,
+                    socket_timeout=BLOCK_MS / 1000 + 25, socket_connect_timeout=5,
+                    socket_keepalive=True, health_check_interval=30)
     try:
         # id="0": 그룹이 처음 만들어질 때 이미 쌓여 있던 작업도 처리 대상에 포함
         r.xgroup_create(STREAM, GROUP, id="0", mkstream=True)
@@ -428,7 +435,14 @@ def main():
     # 처음엔 내가 받아 두고 끝내지 못한 작업("0")부터, 다 비우면 새 작업(">")을 기다린다
     read_from = "0"
     while True:
-        resp = r.xreadgroup(GROUP, consumer, {STREAM: read_from}, count=1, block=5000)
+        try:
+            resp = r.xreadgroup(GROUP, consumer, {STREAM: read_from}, count=1, block=BLOCK_MS)
+        except (redis.TimeoutError, redis.ConnectionError) as e:
+            # Redis 가 잠깐 멈추거나 연결이 끊겨도 워커는 살아서 다시 붙는다 (받아 두고 못 끝낸 작업부터)
+            print(f"Redis 연결 문제, 3초 뒤 다시 시도: {type(e).__name__}: {e}", flush=True)
+            read_from = "0"
+            time.sleep(3)
+            continue
         entries = resp[0][1] if resp else []
         if not entries:
             read_from = ">"

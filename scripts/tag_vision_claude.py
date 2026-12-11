@@ -66,6 +66,15 @@ DATASETS = {
         "room_prompt": True,
         "avg_tokens": (1006, 244),  # 시험 배치 20개 실측 (상품명·품목 확인 포함)
     },
+    # 조달청 나라장터 상품 (scripts/g2b_tag.py prepare 가 items 를 만든다). 상품명이 한글이라도 프롬프트는 그대로
+    "g2b": {
+        "items": Path("interim/g2b/items.jsonl"),
+        "out": Path("interim/g2b/vision_tags.jsonl"),
+        "fail": Path("interim/g2b/vision_failures.jsonl"),
+        "state": Path("interim/g2b/claude_batches.json"),
+        "room_prompt": True,
+        "avg_tokens": (1006, 244),  # 방 꾸미기 시험 배치 실측을 그대로 쓴다 (첫 collect 뒤 실제 값이 나온다)
+    },
     "dining": {
         "items": Path("interim/items_normalized.jsonl"),
         "out": Path("interim/vision_tags_claude.jsonl"),
