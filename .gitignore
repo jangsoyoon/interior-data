@@ -14,3 +14,6 @@ logs/
 __pycache__/
 *.pyc
 .DS_Store
+
+# 정리해 둔 예전 결과물
+archive/

@@ -31,19 +31,19 @@ PHOTOS_PER_BOARD = 4
 BOARDS = [
     ("햇살 드는 원목 침실", "scandinavian wooden bedroom sunlight", "원목수집가"),
     ("화이트 미니멀 원룸", "minimal white studio apartment interior", "화이트룸"),
-    ("재팬디 거실", "japandi living room interior", "주말의 방"),
+    ("재팬디 거실", "japandi living room interior", "주말의방"),
     ("빈티지 무드 거실", "vintage living room interior warm", "빈티지상점"),
-    ("미드센추리 모던 거실", "mid century modern living room", "에디터 노트"),
-    ("인더스트리얼 홈오피스", "industrial home office desk", "작업실 일기"),
-    ("포근한 침구 컬렉션", "cozy bedroom linen bedding", "주말의 방"),
-    ("카페 같은 다이닝", "cafe style dining room wooden table", "에디터 노트"),
+    ("미드센추리 모던 거실", "mid century modern living room", "에디터노트"),
+    ("인더스트리얼 홈오피스", "industrial home office desk", "작업실일기"),
+    ("포근한 침구 컬렉션", "cozy bedroom linen bedding", "주말의방"),
+    ("카페 같은 다이닝", "cafe style dining room wooden table", "에디터노트"),
     ("파스텔 아이 방", "pastel kids room interior", "원목수집가"),
     ("보헤미안 거실", "boho living room plants rattan", "빈티지상점"),
-    ("다크 우드 서재", "dark wood study room bookshelf", "작업실 일기"),
+    ("다크 우드 서재", "dark wood study room bookshelf", "작업실일기"),
     ("그린 인테리어 플랜테리어", "indoor plants living room interior", "화이트룸"),
-    ("모던 블랙 앤 화이트 침실", "black and white modern bedroom", "에디터 노트"),
+    ("모던 블랙 앤 화이트 침실", "black and white modern bedroom", "에디터노트"),
     ("프렌치 컨트리 주방", "french country kitchen interior", "빈티지상점"),
-    ("작은 방 수납 아이디어", "small bedroom storage interior", "주말의 방"),
+    ("작은 방 수납 아이디어", "small bedroom storage interior", "주말의방"),
     ("라탄 & 리넨 여름 거실", "rattan linen summer living room", "원목수집가"),
 ]
 
@@ -69,6 +69,16 @@ def call(path: str, key: str, params: dict | None = None):
 
 def with_utm(url: str) -> str:
     return url + ("&" if "?" in url else "?") + UTM
+
+
+def write_tsv(seed: dict):
+    """백엔드 시더가 읽는 표: 사진 한 장 = 한 줄 (보드 제목, 주인, 파일, 원본 주소, 작가, 작가 페이지, 사진 페이지)"""
+    clean = lambda v: str(v).replace("\t", " ").replace("\n", " ").strip()
+    rows = ["title\towner\tfile\turl\tcreditName\tcreditUrl\tphotoUrl"]
+    for b in seed["boards"]:
+        for p in b["photos"]:
+            rows.append("\t".join(clean(v) for v in (b["title"], b["owner"], p["file"], p["url"], p["creditName"], p["creditUrl"], p["photoUrl"])))
+    (OUT / "boards.tsv").write_text("\n".join(rows) + "\n")
 
 
 def main():
@@ -119,6 +129,7 @@ def main():
             break
         time.sleep(0.5)
 
+    write_tsv(seed)
     print(f"\n이번에 {made}개, 모두 {len(seed['boards'])}개 → {SEED}")
     print("다음: 백엔드를 다시 띄우면 공개 보드로 만들어지고 사진 분석이 돌아요.")
 

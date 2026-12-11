@@ -46,13 +46,17 @@ DEFAULT_CLAUDE_MODEL = "claude-haiku-5-5"
 PHOTO_MAX_SIDE = 768
 
 # 사진 속 가구 종류 = 상품 카탈로그의 품목 이름 (백엔드가 같은 품목 후보와 이름으로 바로 비교한다)
+# 가구뿐 아니라 카탈로그에 있는 패브릭·조명·소품도 찍는다 (사진 속 이불·쿠션·조명으로도 닮은 상품을 찾게)
 FURNITURE_TYPES = [
     "Beds", "Nightstands", "Dressers", "Vanities", "Desks", "Desk Chairs", "Bookcases",
     "Tables", "Chairs", "Area Rugs", "Curtains", "Wall Art", "Wall Mirrors", "Floating Shelves",
+    "Comforter Sets", "Throw Pillow Covers", "Throws",
+    "Vases", "Wall Clocks", "Picture Frames",
 ]
+# 소파·거실 테이블·TV장·1인 소파·조명은 카탈로그에 추천할 상품이 없어서 찍지 않는다 (찍어도 "닮은 상품 없음"만 나온다)
 # 포인트 색은 유채색만 (백엔드 BeddingColorPolicy.CHROMATIC 과 같은 목록)
 CHROMATIC_COLORS = {"Blue", "Green", "Pink", "Yellow", "Orange", "Red", "Purple"}
-MAX_FURNITURE = 6
+MAX_FURNITURE = 10
 
 ROOM_PROMPT = f"""You are an interior designer. Look at this photo of a room (or an interior mood photo).
 Describe the space using ONLY values from the given lists. Respond with JSON only, no other text.
@@ -64,14 +68,65 @@ Lists:
 - material (pick 1 to 3 dominant materials): {MATERIALS}
 - accent_color (pick 0 to 3 colors of SMALL items only: bedding, pillows, throws, curtains, rugs, decor.
   Only colors that clearly stand out from the walls and floor. Use [] if everything is neutral): {COLORS}
-- furniture (0 to 6 visible pieces, largest first). For each piece:
-  type: one of {FURNITURE_TYPES} (skip pieces that fit none)
+- furniture (0 to 10 visible items, largest first: furniture first, then textiles, lighting and decor). For each item:
+  type: one of {FURNITURE_TYPES}. Use a type ONLY when the item really is that kind:
+    Tables = dining/kitchen tables people sit or eat at (NOT low coffee tables).
+    Bookcases = freestanding open shelving units and bookshelves. Floating Shelves = shelves mounted on a wall.
+    Nightstands = small bedside tables or cabinets next to a bed.
+    Comforter Sets = the comforter, duvet or bedspread covering a bed (box only the bedding, not the bed frame).
+    Throw Pillow Covers = decorative cushions on a bed or sofa (one box around the group of cushions).
+    Throws = a blanket draped over a sofa, chair or the end of a bed.
+    Curtains = curtains or fabric/bamboo window blinds.
+    Wall Art = framed posters or paintings on a wall. Picture Frames = small photo frames standing on furniture.
+  SKIP entirely: rolling carts, trolleys, bar carts, kitchen islands, appliances, real plants, table or floor lamps,
+  books, small clutter, baskets, radiators, built-in cabinets. When unsure, skip the item. A wrong type is worse than none.
   color, finish, material: from the lists above, describing THAT piece only
   box: [x0, y0, x1, y1] where the piece is in the photo, as fractions of width and height (0 to 1, top-left origin)
 
 JSON format:
 {{"style": [...], "color": [...], "finish": [...], "material": [...], "accent_color": [...],
  "furniture": [{{"type": "...", "color": [...], "finish": [...], "material": [...], "box": [0.1, 0.5, 0.8, 0.95]}}]}}"""
+
+
+# 사용자가 "이 사진에서 ○○도 찾아 줘" 했을 때 (+ 로 안 찍힌 품목). 품목 이름은 카탈로그 이름 그대로 온다
+CATEGORY_HINTS = {
+    "Comforter Sets": "the comforter, duvet or bedspread covering the bed (only the bedding, not the bed frame)",
+    "Duvet Cover Sets": "the duvet cover on the bed (only the bedding)",
+    "Throw Pillow Covers": "the decorative cushions / throw pillows (one box around the group)",
+    "Pillows": "the sleeping pillows on the bed",
+    "Throws": "a throw blanket draped over a sofa, chair or bed",
+    "Curtains": "curtains or window blinds",
+    "Area Rugs": "the rug on the floor",
+    "Wall Art": "framed art or posters on the wall",
+    "Vases": "a vase",
+}
+
+
+def find_prompt(category):
+    what = CATEGORY_HINTS.get(category, f"the {category.lower()}")
+    return f"""Look at this interior photo and find {what}.
+If it is clearly visible, answer with its location and look. If it is not in the photo, answer {{"found": false}}.
+Use ONLY values from these lists for color, finish and material: color {COLORS} / finish {FINISHES} / material {MATERIALS}
+Respond with JSON only:
+{{"found": true, "box": [x0, y0, x1, y1], "color": [...], "finish": [...], "material": [...]}}
+box is where it is in the photo, as fractions of width and height (0 to 1, top-left origin)."""
+
+
+def clean_found(pred, category):
+    """찾은 품목 하나 (못 찾았거나 위치가 틀렸으면 None)"""
+    if not isinstance(pred, dict) or not pred.get("found"):
+        return None
+    box = clean_box(pred.get("box"))
+    if box is None:
+        return None
+    return {
+        "category": category,
+        "colors": clean_list(pred.get("color"), COLORS),
+        "finishes": clean_list(pred.get("finish"), FINISHES),
+        "materials": with_metal_family(clean_list(pred.get("material"), MATERIALS)),
+        "box": box,
+        "source": "room",
+    }
 
 
 # 더 구체적인 금속 소재. 상품 태그는 대부분 Metal이라, 공간에 이것만 있으면 메탈 상품과 이어지지 않는다
@@ -284,6 +339,18 @@ class RoomAnalyzer:
         text = out.text if hasattr(out, "text") else out
         return checked(clean_room(parse_json(text)), text)
 
+    def locate(self, photo_path, category):
+        from mlx_vlm import generate
+        from mlx_vlm.prompt_utils import apply_chat_template
+
+        with tempfile.NamedTemporaryFile(suffix=".jpg") as tmp:
+            tmp.write(shrink_to_jpeg(photo_path))
+            tmp.flush()
+            prompt = apply_chat_template(self.processor, self.config, find_prompt(category), num_images=1)
+            out = generate(self.model, self.processor, prompt, [tmp.name], max_tokens=200, verbose=False)
+        text = out.text if hasattr(out, "text") else out
+        return clean_found(parse_json(text), category)
+
 
 class ClaudeRoomAnalyzer:
     """Claude (상품 태깅과 같은 모델). 사진 한 장에 한 번 호출, 몇 초면 끝난다"""
@@ -329,6 +396,26 @@ class ClaudeRoomAnalyzer:
                     last_error = e
             print(f"  응답 해석 실패 ({attempt}/2): {last_error} | 앞: {text[:120]!r} … 끝: {text[-120:]!r}")
         raise last_error
+
+    def locate(self, photo_path, category):
+        b64 = base64.standard_b64encode(shrink_to_jpeg(photo_path)).decode()
+        msg = self.client.messages.create(
+            model=self.name,
+            max_tokens=1024,
+            messages=[{
+                "role": "user",
+                "content": [
+                    {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": b64}},
+                    {"type": "text", "text": find_prompt(category)},
+                ],
+            }],
+        )
+        text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
+        try:
+            return clean_found(parse_json(text), category)
+        except ValueError:
+            print(f"  찾기 응답 해석 실패: {text[:120]!r}")
+            return None
 
 
 def find_photo(photo_dir, analysis_id, stem):
@@ -392,6 +479,42 @@ def handle(job_id, analysis_id, args, analyzer):
     return True
 
 
+def handle_find(analysis_id, category, args, analyzer):
+    """사진에서 품목 하나를 더 찾는다. 찾으면 잘라낸 벡터와 함께 /found 로 알리고, 못 찾으면 알리지 않는다
+    (화면은 잠시 기다렸다가 "사진에서 못 찾았어요"로 바꾼다). @return 큐에서 지워도 되면 True"""
+    started = time.time()
+    try:
+        photo = find_photo(args.photo_dir, analysis_id, "room")
+        if photo is None:
+            print(f"  찾기: 사진이 없습니다 {analysis_id}")
+            return True
+        piece = analyzer.locate(photo, category)
+        if piece is None:
+            print(f"  찾기: {category} 없음 ({time.time() - started:.1f}초)")
+            missed(args.api, analysis_id, category)
+            return True
+        attach_piece_embeddings([piece], photo, analyzer.clip)
+        url = f"{args.api}/internal/room-analyses/{analysis_id}/found"
+        resp = requests.post(url, json=piece, headers=internal_headers(), timeout=10)
+        if resp.status_code >= 500:
+            raise RuntimeError(f"found 알림 실패: {resp.status_code}")
+        print(f"  찾기: {category} {piece['box']} → {resp.status_code} ({time.time() - started:.1f}초)")
+        return True
+    except Exception as e:
+        print(f"  찾기 실패 {analysis_id} {category}: {e}")
+        missed(args.api, analysis_id, category)
+        return True  # 찾기는 다시 시도하지 않는다 (사용자가 다시 누르면 된다)
+
+
+def missed(api, analysis_id, category):
+    """못 찾았다고 알린다 (화면이 30초를 기다리지 않고 바로 "못 찾았어요"를 보여 주게). 알림 실패는 무시"""
+    try:
+        requests.post(f"{api}/internal/room-analyses/{analysis_id}/find-missed", json={"category": category},
+                      headers=internal_headers(), timeout=10)
+    except Exception as e:
+        print(f"  못 찾음 알림 실패: {e}")
+
+
 BLOCK_MS = 5000   # 새 작업을 기다리는 시간 (XREADGROUP block)
 
 
@@ -449,8 +572,12 @@ def main():
             continue
         for job_id, fields in entries:
             analysis_id = fields.get("analysisId")
-            print(f"작업 {job_id}: {analysis_id}")
-            if analysis_id and handle(job_id, analysis_id, args, analyzer):
+            find = fields.get("find")
+            print(f"작업 {job_id}: {analysis_id}" + (f" (찾기: {find})" if find else ""))
+            if analysis_id and find:
+                handle_find(analysis_id, find, args, analyzer)
+                r.xack(STREAM, GROUP, job_id)
+            elif analysis_id and handle(job_id, analysis_id, args, analyzer):
                 r.xack(STREAM, GROUP, job_id)
             elif not analysis_id:
                 r.xack(STREAM, GROUP, job_id)  # 형식이 잘못된 작업은 버린다
