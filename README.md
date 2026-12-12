@@ -57,7 +57,7 @@ python3 -m venv .venv
 .venv/bin/pip install mlx mlx-vlm   # 워커를 로컬 모델(Apple Silicon)로 돌릴 때
 ```
 
-`.env` (값은 각자 발급, 커밋 금지)
+`.env` (값은 각자 발급, 커밋 금지): `cp .env.example .env` 로 만들고 채운다
 
 | 변수 | 쓰는 곳 |
 |---|---|
@@ -66,6 +66,7 @@ python3 -m venv .venv
 | `UNSPLASH_ACCESS_KEY` | `seed_boards.py`, `unsplash_scenes.py` |
 | `DATA_GO_KR_SERVICE_KEY` | `g2b_catalog.py` (조달청 상품) |
 | `INTERIOR_INTERNAL_TOKEN` | 워커 → 백엔드 알림 |
+| `NEO4J_URI`·`NEO4J_USER`·`NEO4J_PASSWORD` | `load_neo4j.py` (선택, 그래프 보기). URI·USER 는 비우면 `bolt://localhost:7687`·`neo4j` |
 
 스크립트는 저장소 루트에서 실행합니다. 서로 불러오는 스크립트가 있어서 `PYTHONPATH=scripts`를 붙입니다.
 
