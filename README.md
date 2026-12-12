@@ -65,7 +65,7 @@ python3 -m venv .venv
 | `ANTHROPIC_WORKSPACE_ID` | 키가 워크스페이스에 묶여 있지 않을 때 요청 헤더 (`anthropic-workspace-id`)로 보냄 |
 | `UNSPLASH_ACCESS_KEY` | `seed_boards.py`, `unsplash_scenes.py` |
 | `DATA_GO_KR_SERVICE_KEY` | `g2b_catalog.py` (조달청 상품) |
-| `INTERIOR_INTERNAL_TOKEN` | 워커 → 백엔드 알림 |
+| `INTERIOR_INTERNAL_TOKEN` | 워커 → 백엔드 알림. **`interior-api/.env` 와 같은 값** (각자 아무 긴 문자열, 팀 공유 불필요). 비우거나 다르면 서버가 거절해 분석 결과가 반영되지 않음 |
 | `NEO4J_URI`·`NEO4J_USER`·`NEO4J_PASSWORD` | `load_neo4j.py` (선택, 그래프 보기). URI·USER 는 비우면 `bolt://localhost:7687`·`neo4j` |
 
 스크립트는 저장소 루트에서 실행합니다. 서로 불러오는 스크립트가 있어서 `PYTHONPATH=scripts`를 붙입니다.
